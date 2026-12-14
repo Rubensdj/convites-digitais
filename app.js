@@ -230,49 +230,43 @@ function sparkles(n) {
 /* ===== Capas por modelo ===== */
 function coverHtml(inv, mini) {
   const open = mini ? '' : ' data-open';
+  const img = model => `<div class="cover-img"><img src="${COVER_IMAGES[model]}" alt="" ${mini ? 'loading="lazy"' : ''}></div><div class="cover-shade"></div>`;
   switch (inv.model) {
-    case 'envelope': return `<section class="cover cover-envelope">
-      <div class="flap top"></div><div class="flap bottom"></div><div class="flap left"></div><div class="flap right"></div>
-      <div class="flap-edge"></div>
-      ${branchSvg('tl')}${branchSvg('tr')}${branchSvg('bl')}${branchSvg('br')}
-      <div class="letter">${esc(initials(inv))}</div>
+    case 'envelope': return `<section class="cover cover-envelope cover-photo-model">
+      ${img('envelope')}
       <p class="invite-line reveal">✦ Você foi convidado ✦</p>
-      <div class="seal-wrap reveal d1"><div class="seal-glow"></div>
-        <button class="seal" type="button"${open} aria-label="Abrir o envelope">${esc(initials(inv))}</button></div>
+      <button class="seal-photo reveal d1" type="button"${open} aria-label="Abrir o envelope">${esc(initials(inv))}</button>
       <p class="tap-hint reveal d2">Toque no selo para abrir</p>
       <div class="names gold-text reveal d3">${namesHtml(inv)}</div>
       <div class="shine"></div></section>`;
-    case 'livro': return `<section class="cover cover-book">
-      <div class="spine"></div><div class="ribbon"></div>
+    case 'livro': return `<section class="cover cover-book cover-photo-model">
+      ${img('livro')}<div class="spine"></div><div class="ribbon"></div>
       <div class="mono gold-text reveal">${esc(initials(inv))}</div>
-      ${divider}
       <p class="invite-line reveal d1">Convidamos você para<br>nosso casamento</p>
-      <div class="arch-photo reveal d2"><img src="${PHOTOS.arco}" alt="" loading="lazy"></div>
-      <div class="names reveal d3">${namesHtml(inv)}</div>
+      <div class="names reveal d2">${namesHtml(inv)}</div>
+      <p class="date-line reveal d3">${esc(fmtDate(inv))}</p>
       ${mini ? '<p class="tap-hint">Puxe aqui para abrir ›</p>'
              : `<button class="btn btn-gold open-btn" type="button" data-open>Abrir o livro 📖</button>`}
       <div class="page-curl"></div><div class="shine"></div></section>`;
-    case 'luxo': return `<section class="cover cover-luxo">
-      ${frame}${pearlStrand('l')}${pearlStrand('r')}${sparkles(16)}
-      <div class="wreath reveal">${wreathSvg()}<div class="mono gold-text">${esc(initials(inv))}</div></div>
-      ${bowSvg()}
-      <p class="invite-line reveal d2">Convidamos você para nosso casamento</p>
-      <div class="names reveal d3">${namesHtml(inv)}</div>
+    case 'luxo': return `<section class="cover cover-luxo cover-photo-model">
+      ${img('luxo')}${frame}${sparkles(14)}
+      <div class="mono gold-text reveal">${esc(initials(inv))}</div>
+      <p class="invite-line reveal d1">Convidamos você para nosso casamento</p>
+      <div class="names reveal d2">${namesHtml(inv)}</div>
       ${mini ? '' : '<button class="btn btn-gold open-btn" type="button" data-open>Desatar o laço 🎀</button>'}
       <div class="shine"></div></section>`;
-    case 'igreja': return `<section class="cover cover-igreja" id="churchCover">
-      ${frame}${doveSvg('d1')}${doveSvg('d2')}${sparkles(12)}
+    case 'igreja': return `<section class="cover cover-igreja cover-photo-model" id="churchCover">
+      ${img('igreja')}${frame}${sparkles(10)}
       <p class="invite-line reveal">Um convite especial para</p>
       <div class="guest-name reveal d1">${esc(inv.guest || 'Você')}</div>
-      <div class="church-wrap reveal d2"><div class="rays"></div>${churchSvg()}<div class="door-light"></div></div>
+      <div class="door-glow" aria-hidden="true"></div>
       ${mini ? '<p class="tap-hint">Toque no sino para abrir</p>' :
         `<button class="bell-btn" type="button" data-open aria-label="Tocar o sino para abrir">🔔</button>
          <p class="tap-hint">Toque no sino para abrir · melhor com som</p>`}
       <div class="shine"></div></section>`;
-    default: return `<section class="cover cover-foto">
-      <div class="photo-bg"><img src="${PHOTOS.tela}" alt="" loading="lazy"></div>
-      ${frame}
-      <div class="crest-rings reveal">${ringsSvg()}<div class="mono gold-text">${esc(initials(inv))}</div></div>
+    default: return `<section class="cover cover-foto cover-photo-model">
+      ${img('foto')}${frame}
+      <div class="mono gold-text reveal">${esc(initials(inv))}</div>
       <p class="invite-line reveal d1">Convidamos você para nosso casamento</p>
       <div class="names reveal d2">${namesHtml(inv)}</div>
       ${divider}
@@ -299,7 +293,7 @@ function detailsHtml(inv) {
     ${divider}
     <p class="message">${esc(inv.message)}</p>
     <div class="photo-strip" aria-hidden="true">
-      <img src="${PHOTOS.maos}" alt="" loading="lazy"><img src="${PHOTOS.aliancas}" alt="" loading="lazy"><img src="${PHOTOS.festa}" alt="" loading="lazy">
+      <img src="${COVER_IMAGES.livro}" alt="" loading="lazy"><img src="${COVER_IMAGES.foto}" alt="" loading="lazy"><img src="${COVER_IMAGES.luxo}" alt="" loading="lazy">
     </div>
     <div class="detail-card"><div class="detail-icon">📅</div><h3>Quando</h3>
       <p>${esc(fmtDate(inv))}</p>${countdownHtml(inv)}</div>
