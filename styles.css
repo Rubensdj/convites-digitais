@@ -639,3 +639,40 @@ footer{text-align:center;padding:3rem 1rem 3.6rem;opacity:.85;border-top:1px sol
 .gate-ok{background:rgba(46,140,80,.22);border:1px solid rgba(110,220,160,.6)}
 .gate-warn{background:rgba(190,140,30,.2);border:1px solid rgba(240,200,100,.65)}
 .gate-bad{background:rgba(170,45,45,.2);border:1px solid rgba(255,130,110,.6)}
+
+/* ===== Jardim Encantado — Portões Dourados (novo) ===== */
+.cover-jardim{justify-content:flex-start;text-align:center;color:#fff8e7}
+.cover-jardim .cover-shade{background:linear-gradient(180deg,rgba(6,26,16,.72),rgba(6,26,16,.18) 30%,transparent 52%,rgba(6,26,16,.28) 78%,rgba(4,20,12,.78))}
+.cover-jardim .cover-img{opacity:0}
+.cover-jardim .invite-line{margin-top:2.5vh;color:#f3e6c4;text-shadow:0 2px 14px rgba(0,0,0,.9);letter-spacing:.3em}
+.cover-jardim .names{margin-top:.7rem;font-size:clamp(2.9rem,11.5vw,4.2rem);color:#fff8e7;text-shadow:0 8px 34px rgba(0,0,0,.9),0 0 42px rgba(233,207,143,.35)}
+.cover-jardim .names .amp{color:#e9cf8f}
+.cover-jardim .date-line{position:relative;z-index:3;margin-top:auto;margin-bottom:3.4rem;color:#fdf6e3;text-shadow:0 2px 14px rgba(0,0,0,.95);letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+.gate-medallion{position:absolute;left:50%;top:55.5%;transform:translate(-50%,-50%);z-index:6;width:104px;height:104px;border-radius:50%;cursor:pointer;
+  border:2px solid rgba(243,217,139,.95);color:#3a2a08;font-family:"Great Vibes",cursive;font-size:1.9rem;
+  background:radial-gradient(circle at 34% 28%,#fff3c4,#e9cf8f 38%,#c9a24b 68%,#8a6d2f);
+  box-shadow:0 18px 46px rgba(0,0,0,.6),inset 0 3px 12px rgba(255,255,255,.75),inset 0 -12px 24px rgba(90,60,10,.55),0 0 0 9px rgba(201,162,75,.22);
+  animation:sealpulse 2.4s ease-in-out infinite;transition:transform .7s ease,opacity .7s ease}
+.garden-glow{position:absolute;left:50%;top:52%;width:78%;height:62%;z-index:3;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.7);
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,226,150,.98),rgba(255,190,80,.55) 42%,rgba(120,200,140,.18) 66%,transparent 78%);
+  filter:blur(10px);transition:opacity 1.2s ease,transform 1.5s ease}
+.cover-jardim.opening .split-l{transform:translateX(-103%)}
+.cover-jardim.opening .split-r{transform:translateX(103%)}
+.cover-jardim.opening .garden-glow{opacity:1;transform:translate(-50%,-50%) scale(1.25)}
+.cover-jardim.opening .gate-medallion{opacity:0;transform:translate(-50%,-50%) scale(1.75) rotate(-14deg)}
+.cover-jardim.opening .names,.cover-jardim.opening .invite-line,.cover-jardim.opening .date-line{opacity:0;transition:opacity .8s ease}
+.cover-jardim .cover-hint{bottom:2rem}
+.garden-sound{color:#f3e6c4;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.thumb .cover-jardim .names{font-size:1.55rem;margin-top:.2rem}
+.thumb .cover-jardim .invite-line{margin-top:0;font-size:.5rem}
+.thumb .gate-medallion{width:52px;height:52px;font-size:.95rem;top:56%}
+.thumb .cover-jardim .date-line{display:none}
+/* interior esmeralda do jardim */
+.theme-garden .details{color:#eef6e9;background:
+  radial-gradient(120% 60% at 50% 0%,rgba(233,207,143,.22),transparent 55%),
+  linear-gradient(180deg,#123524,#0b2418 45%,#071a10)}
+.theme-garden .detail-card{background:linear-gradient(165deg,rgba(255,248,231,.10),rgba(255,248,231,.04));
+  border:1px solid rgba(233,207,143,.38);box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.theme-garden .detail-card h3{color:var(--gold-2)}
+.theme-garden .entry-code{color:var(--gold-2)}
+.theme-garden .message{color:#f3e6c4}

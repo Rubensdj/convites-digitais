@@ -17,6 +17,9 @@ const MODELS = [
   { id:'foto', name:'Elegante Tela Cheia', badge:'Premium',
     desc:'Foto cinematográfica ocupando a tela, brasão com alianças, nomes em caligrafia e contagem regressiva.',
     effect:'coracoes', theme:'theme-dark' },
+  { id:'jardim', name:'Jardim Encantado — Portões Dourados', badge:'Novo · Premium',
+    desc:'Portões dourados de ferro forjado entre rosas e lanternas, num jardim esmeralda ao entardecer. Toque no medalhão e os portões se abrem com luz dourada e borboletas.',
+    effect:'borboletas', theme:'theme-garden' },
 ];
 const modelById = id => MODELS.find(m => m.id === id) || MODELS[0];
 const PHOTOS = {
@@ -286,6 +289,18 @@ function coverHtml(inv, mini) {
       <p class="tap-hint cover-hint dark">Toque no sino para abrir</p>
       <p class="sound-hint">♪ melhor com som</p>
       <div class="shine"></div></section>`;
+    case 'jardim': return `<section class="cover cover-jardim cover-photo-model" ${hint} role="button" aria-label="Toque nos portões dourados para abrir">
+      ${img('jardim')}
+      <div class="split split-l" style="background-image:url(${COVER_IMAGES.jardim})"></div>
+      <div class="split split-r" style="background-image:url(${COVER_IMAGES.jardim})"></div>
+      <div class="garden-glow" aria-hidden="true"></div>
+      <p class="invite-line reveal">Convidamos você para nosso casamento</p>
+      <div class="names reveal d1">${esc(inv.bride)} <span class="amp">e</span> ${esc(inv.groom)}</div>
+      <button class="gate-medallion" type="button" tabindex="-1" aria-hidden="true">${esc(initials(inv))}</button>
+      <p class="date-line reveal d2">${esc(fmtDate(inv))}</p>
+      <p class="tap-hint cover-hint">✦ Toque nos portões para abrir ✦</p>
+      <p class="sound-hint garden-sound">♪ melhor com som</p>
+      <div class="shine"></div></section>`;
     default: return `<section class="cover cover-foto cover-photo-model" ${hint} role="button" aria-label="Toque para abrir">
       ${img('foto')}
       <div class="mono gold-text reveal">${esc(initials(inv))}</div>
@@ -320,7 +335,7 @@ function detailsHtml(inv) {
     <div class="detail-card reveal-scroll"><h3>Faltam</h3>${countdownHtml(inv)}</div>
     <p class="message reveal-scroll">${esc(inv.message)}</p>
     <div class="photo-strip reveal-scroll" aria-hidden="true">
-      <img src="${COVER_IMAGES.livro}" alt="" loading="lazy"><img src="${COVER_IMAGES.foto}" alt="" loading="lazy"><img src="${COVER_IMAGES.luxo}" alt="" loading="lazy">
+      <img src="${COVER_IMAGES.jardim}" alt="" loading="lazy"><img src="${COVER_IMAGES.livro}" alt="" loading="lazy"><img src="${COVER_IMAGES.foto}" alt="" loading="lazy"><img src="${COVER_IMAGES.luxo}" alt="" loading="lazy">
     </div>
     <div class="detail-card reveal-scroll"><div class="detail-icon">✦</div><h3>Cerimônia</h3>
       <p>${esc(fmtDate(inv))}</p><p>${esc(place(inv))}</p>
@@ -497,7 +512,7 @@ function openViewer(inv, isPreview) {
     const cover = stage.querySelector('.cover');
     if (cover) cover.classList.add('opening', 'opened');
     playMusic();
-    const wait = { envelope: 1500, igreja: 1600, livro: 1050, luxo: 950 }[inv.model] || 650;
+    const wait = { envelope: 1500, igreja: 1600, livro: 1050, luxo: 950, jardim: 1650 }[inv.model] || 650;
     setTimeout(() => {
       const box = stage.querySelector('[data-body]');
       box.hidden = false;

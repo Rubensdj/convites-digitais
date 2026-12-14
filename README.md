@@ -11,11 +11,12 @@ Casal padrão: **Zaya Souza & Rubens** — data e local ficam como "a definir" a
 3. **Luxo com Laço** — fundo branco, laço de cetim enorme, iniciais douradas, dress code e confirmação de presença.
 4. **Igreja em Relevo** — fachada de igreja branca esculpida com flores, nome de cada convidado no topo, sino que abre as portas, contagem regressiva, dress code, confirmação de presença e QR Code do local.
 5. **Elegante Tela Cheia** — foto ocupando a tela, nomes em caligrafia, data e contagem regressiva, sem exagero.
+6. **Jardim Encantado — Portões Dourados** — portões dourados de ferro forjado entre rosas e lanternas num jardim esmeralda; toque no medalhão com as iniciais e os portões se abrem com luz dourada e borboletas.
 
 ## Recursos
 
-- Galeria com os 5 modelos e prévia completa em tela cheia, como nos reels de referência
-- Abertura fiel a cada modelo: toque no selo (envelope abre em duas metades), puxe o canto da página (livro), toque no laço (luxo), toque no sino (igreja abre as portas com luz) e foto tela cheia
+- Galeria com os 6 modelos e prévia completa em tela cheia, como nos reels de referência
+- Abertura fiel a cada modelo: toque no selo (envelope abre em duas metades), puxe o canto da página (livro), toque no laço (luxo), toque no sino (igreja abre as portas com luz), foto tela cheia e toque no medalhão (portões dourados do jardim se abrem)
 - Música ambiente gerada no navegador ao abrir, com botão para pausar
 - Efeitos: pétalas, brilhos dourados, corações, estrelas, confete, borboletas, neve dourada, fogos de artifício, bolhas, luzes bokeh e raios de luz — com segundo efeito combinável e intensidade (leve, normal, intenso)
 - **Painel adm editável**: modelo, nomes, data, horário, local, cidade, mensagem, nome do convidado, efeitos e intensidade, dress code e manual do convidado
@@ -34,7 +35,7 @@ Casal padrão: **Zaya Souza & Rubens** — data e local ficam como "a definir" a
 | `index.html` | Estrutura da página, galeria, visualizador e painel adm |
 | `styles.css` | Visual premium (preto & ouro), cenas dos modelos e efeitos |
 | `app.js` | Modelos, estado, painel adm, RSVP, contagem e efeitos |
-| `assets.js` | Capas fotorrealistas dos 5 modelos embutidas (WebP em base64) |
+| `assets.js` | Capas fotorrealistas dos 6 modelos embutidas (WebP em base64) |
 
 ## Como usar
 
