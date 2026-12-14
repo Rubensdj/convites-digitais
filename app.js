@@ -31,13 +31,24 @@ const PHOTOS = {
 /* ===== Estado (salvo no navegador) ===== */
 const KEY = 'convites-digitais-v1';
 const uid = () => Math.random().toString(36).slice(2, 9);
+const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function genCode() {
+  let code = '';
+  const buf = new Uint32Array(6);
+  (window.crypto || {}).getRandomValues ? crypto.getRandomValues(buf)
+    : buf.forEach((_, i) => buf[i] = Math.random() * 4294967296);
+  for (const n of buf) code += CODE_CHARS[n % CODE_CHARS.length];
+  return 'ZR-' + code;
+}
+const normCode = c => String(c || '').trim().toUpperCase().replace(/\s+/g, '');
 function defaultInvite(modelId) {
   return {
     id: uid(), model: modelId || 'envelope',
     bride: 'Zaya Souza', groom: 'Rubens',
     date: '', time: '', venue: '', city: '',
     message: 'Com a bênção de Deus e de nossas famílias, convidamos você para celebrar conosco o início da nossa história.',
-    guest: '', effect: 'auto',
+    guest: '', effect: 'auto', effect2: 'nenhum', effectIntensity: 2,
+    entryCode: genCode(), checkedInAt: '', guests: [],
     dress: 'Traje social completo. Evite branco, por favor.',
     manual: 'Chegue com 30 minutos de antecedência. Durante a cerimônia, guarde o celular e viva o momento com a gente. Confirme sua presença até a data indicada no convite.',
   };
@@ -48,7 +59,16 @@ function load() {
     const raw = localStorage.getItem(KEY);
     if (raw) { const s = JSON.parse(raw); if (s.invites && s.invites.length) return s; }
   } catch (e) { /* estado novo */ }
-  return { invites: [defaultInvite('envelope')], rsvps: [], selectedId: null };
+  return { invites: [defaultInvite('envelope')], rsvps: [], entries: [], selectedId: null };
+}
+state.rsvps = state.rsvps || [];
+state.entries = state.entries || [];
+for (const inv of state.invites) {
+  inv.effect2 = inv.effect2 || 'nenhum';
+  inv.effectIntensity = inv.effectIntensity || 2;
+  inv.entryCode = inv.entryCode || genCode();
+  inv.guests = inv.guests || [];
+  for (const g of inv.guests) g.code = g.code || genCode();
 }
 if (!state.selectedId || !state.invites.some(i => i.id === state.selectedId)) {
   state.selectedId = state.invites[0].id;
@@ -308,6 +328,11 @@ function detailsHtml(inv) {
       ${qrHtml(inv)}</div>
     <div class="detail-card reveal-scroll"><div class="detail-icon">✦</div><h3>Dress code</h3><p>${esc(inv.dress)}</p></div>
     <div class="detail-card reveal-scroll"><div class="detail-icon">✦</div><h3>Manual do convidado</h3><p>${esc(inv.manual)}</p></div>
+    <div class="detail-card entry-card reveal-scroll"><div class="detail-icon">✦</div><h3>Código de entrada</h3>
+      <p class="muted">Apresente este código na portaria${inv.guest ? ', ' + esc(inv.guest) : ''}.</p>
+      <p class="entry-code">${esc(inv.entryCode || '')}</p>
+      <div class="qr"><canvas width="220" height="220" data-qr="${esc(inv.entryCode || '')}"></canvas></div>
+      <p class="muted">QR Code do seu código de entrada</p></div>
     <div class="detail-card reveal-scroll"><div class="detail-icon">♥</div><h3>Confirme sua presença</h3>
       <form class="rsvp-form" data-rsvp="${inv.id}">
         <label>Seu nome <input name="name" required autocomplete="name" placeholder="Nome completo"></label>
@@ -371,11 +396,19 @@ function renderList() {
       <p>${modelById(inv.model).name} · ${esc(fmtDate(inv))} · ${esc(place(inv))}</p></div>
       <div class="actions">
         <button class="btn btn-gold" type="button" data-view="${inv.id}">Abrir convite</button>
+        <button class="btn btn-ghost" type="button" data-send="${inv.id}">Enviar convite</button>
+        <button class="btn btn-ghost" type="button" data-pdf="${inv.id}">Baixar em PDF</button>
         <button class="btn btn-ghost" type="button" data-edit="${inv.id}">Editar</button>
       </div>
     </div>`).join('');
   document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
     const inv = state.invites.find(i => i.id === b.dataset.view); if (inv) openViewer(inv);
+  }));
+  document.querySelectorAll('[data-send]').forEach(b => b.addEventListener('click', () => {
+    const inv = state.invites.find(i => i.id === b.dataset.send); if (inv) shareInvite(inv);
+  }));
+  document.querySelectorAll('[data-pdf]').forEach(b => b.addEventListener('click', () => {
+    const inv = state.invites.find(i => i.id === b.dataset.pdf); if (inv) downloadPdf(inv);
   }));
   document.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => {
     state.selectedId = b.dataset.edit; save(); openAdmin();
@@ -386,19 +419,27 @@ function renderList() {
 
 /* ===== Efeitos ===== */
 const FX = {
-  petalas:  { chars:['🌸','🌷','❀','✿'], rise:false },
-  brilhos:  { chars:['✦','✧','✺','·'], rise:false },
-  coracoes: { chars:['♥','♡','❤'], rise:true },
-  estrelas: { chars:['★','✦','✧'], rise:false },
-  confete:  { chars:['🎉','✦','●','■','◆'], rise:false },
+  petalas:    { chars:['🌸','🌷','❀','✿'], cls:'sway' },
+  brilhos:    { chars:['✦','✧','✺','·'], cls:'twinkle' },
+  coracoes:   { chars:['♥','♡','❤'], cls:'rise' },
+  estrelas:   { chars:['★','✦','✧'], cls:'twinkle' },
+  confete:    { chars:['🎉','✦','●','■','◆'], cls:'spin-fall' },
+  borboletas: { chars:['🦋','🦋','✿'], cls:'flutter' },
+  neve:       { chars:['❄','✦','·','❅'], cls:'sway gold-fx' },
+  fogos:      { chars:['🎆','✨','✦','✺'], cls:'burst' },
+  bolhas:     { chars:['○','◌','🫧'], cls:'rise bubble' },
+  bokeh:      { chars:[''], cls:'bokeh-dot' },
+  raios:      { chars:[''], cls:'light-ray' },
 };
-function fxHtml(effect) {
+function fxHtml(effect, intensity) {
   const fx = FX[effect]; if (!fx) return '';
+  const count = { 1: 14, 2: 30, 3: 56 }[intensity] || 30;
   let spans = '';
-  for (let i = 0; i < 30; i++) {
-    const left = Math.random() * 100, delay = -Math.random() * 12,
+  for (let i = 0; i < count; i++) {
+    const left = Math.random() * 100, delay = -Math.random() * 14,
       dur = 6.5 + Math.random() * 7, size = .75 + Math.random() * 1.15;
-    spans += `<span class="${fx.rise ? 'rise' : ''}" style="left:${left.toFixed(1)}%;animation-delay:${delay.toFixed(1)}s;animation-duration:${dur.toFixed(1)}s;font-size:${size.toFixed(2)}rem">${fx.chars[i % fx.chars.length]}</span>`;
+    const top = (Math.random() * 88).toFixed(1);
+    spans += `<span class="${fx.cls}" style="left:${left.toFixed(1)}%;top:${top}%;animation-delay:${delay.toFixed(1)}s;animation-duration:${dur.toFixed(1)}s;font-size:${size.toFixed(2)}rem">${fx.chars[i % fx.chars.length]}</span>`;
   }
   return `<div class="fx" aria-hidden="true">${spans}</div>`;
 }
@@ -437,12 +478,14 @@ function updateMusicBtn() {
 
 /* ===== Visualizador em tela cheia, como nos reels ===== */
 let countdownTimer = null;
+let currentInvite = null;
 function openViewer(inv, isPreview) {
   const model = modelById(inv.model);
   const effect = inv.effect === 'auto' ? model.effect : inv.effect;
   const stage = $('inviteStage');
   const body = inv.model === 'livro' ? bookHtml(inv) : detailsHtml(inv);
-  stage.innerHTML = `<div class="invite ${model.theme}">${fxHtml(effect)}
+  currentInvite = inv;
+  stage.innerHTML = `<div class="invite ${model.theme}">${fxHtml(effect, inv.effectIntensity)}${fxHtml(inv.effect2, inv.effectIntensity)}
     ${coverHtml(inv)}<div data-body hidden>${body}</div></div>`;
   $('viewer').hidden = false;
   document.body.style.overflow = 'hidden';
@@ -512,20 +555,31 @@ function startCountdowns(root) {
   });
   tick(); countdownTimer = setInterval(tick, 1000);
 }
-function drawQrs(root) {
-  root.querySelectorAll('canvas[data-qr]').forEach(cv => {
-    const ctx = cv.getContext('2d'), N = 25, cell = cv.width / N;
-    let seed = 0; for (const ch of cv.dataset.qr) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+function drawQrCanvas(cv, text) {
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  try {
+    if (typeof qrcode !== 'function') throw new Error('sem biblioteca QR');
+    const qr = qrcode(0, 'M');
+    qr.addData(String(text || ''));
+    qr.make();
+    const N = qr.getModuleCount(), quiet = 2, cell = cv.width / (N + quiet * 2);
+    ctx.fillStyle = '#2a2110';
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++)
+      if (qr.isDark(y, x)) ctx.fillRect((x + quiet) * cell, (y + quiet) * cell, Math.ceil(cell), Math.ceil(cell));
+    return true;
+  } catch (e) {
+    const N = 25, cell = cv.width / N;
+    let seed = 0; for (const ch of String(text || '')) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
     const rnd = () => (seed = (seed * 1103515245 + 12345) >>> 0) / 4294967296;
-    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
     ctx.fillStyle = '#2a2110';
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++)
       if (rnd() > .52) ctx.fillRect(x * cell, y * cell, cell, cell);
-    const eye = (x, y) => { ctx.fillStyle = '#2a2110'; ctx.fillRect(x*cell, y*cell, cell*7, cell*7);
-      ctx.fillStyle = '#fff'; ctx.fillRect((x+1)*cell, (y+1)*cell, cell*5, cell*5);
-      ctx.fillStyle = '#2a2110'; ctx.fillRect((x+2)*cell, (y+2)*cell, cell*3, cell*3); };
-    eye(0, 0); eye(N - 7, 0); eye(0, N - 7);
-  });
+    return false;
+  }
+}
+function drawQrs(root) {
+  root.querySelectorAll('canvas[data-qr]').forEach(cv => drawQrCanvas(cv, cv.dataset.qr));
 }
 function bindRsvp(root) {
   root.querySelectorAll('[data-rsvp]').forEach(form => {
@@ -546,6 +600,7 @@ function bindRsvp(root) {
 /* ===== Painel adm ===== */
 const FIELDS = { fModel:'model', fBride:'bride', fGroom:'groom', fDate:'date', fTime:'time',
   fVenue:'venue', fCity:'city', fMessage:'message', fGuest:'guest', fEffect:'effect',
+  fEffect2:'effect2', fEffectIntensity:'effectIntensity', fEntryCode:'entryCode',
   fDress:'dress', fManual:'manual' };
 function fillAdmin() {
   const inv = selected();
@@ -558,7 +613,35 @@ function fillAdmin() {
   document.querySelectorAll('[data-admin]').forEach(b => b.addEventListener('click', () => {
     state.selectedId = b.dataset.admin; save(); fillAdmin();
   }));
+  $('intensityNote').textContent = { 1:'Leve', 2:'Normal', 3:'Intenso' }[inv.effectIntensity] || 'Normal';
+  renderGuests();
   renderRsvps();
+}
+function renderGuests() {
+  const inv = selected(), box = $('guestList'); if (!box) return;
+  box.innerHTML = inv.guests.length ? inv.guests.map(g => `
+    <div class="guest-row">
+      <div><strong>${esc(g.name)}</strong>
+      <span class="guest-code">${esc(g.code)}${g.checkedInAt ? ' · entrou ✓' : ''}</span></div>
+      <div class="guest-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-guest-send="${g.id}">Enviar</button>
+        <button class="btn btn-ghost btn-sm" type="button" data-guest-regen="${g.id}" title="Gerar novo código">↻ Código</button>
+        <button class="btn btn-danger btn-sm" type="button" data-guest-del="${g.id}">Excluir</button>
+      </div>
+    </div>`).join('')
+    : '<p class="muted">Nenhum convidado com código ainda. Adicione acima para enviar um convite personalizado para cada um.</p>';
+  box.querySelectorAll('[data-guest-send]').forEach(b => b.addEventListener('click', () => {
+    const g = inv.guests.find(x => x.id === b.dataset.guestSend);
+    if (g) shareInvite(inv, g, 'whatsapp');
+  }));
+  box.querySelectorAll('[data-guest-regen]').forEach(b => b.addEventListener('click', () => {
+    const g = inv.guests.find(x => x.id === b.dataset.guestRegen);
+    if (g) { g.code = genCode(); g.checkedInAt = ''; save(); renderGuests(); toast('Novo código gerado para ' + g.name); }
+  }));
+  box.querySelectorAll('[data-guest-del]').forEach(b => b.addEventListener('click', () => {
+    inv.guests = inv.guests.filter(x => x.id !== b.dataset.guestDel);
+    save(); renderGuests(); toast('Convidado removido.');
+  }));
 }
 function renderRsvps() {
   const box = $('rsvpList'); if (!box) return;
@@ -576,7 +659,10 @@ $('admin').addEventListener('click', e => { if (e.target === $('admin')) closeAd
 
 for (const [id, key] of Object.entries(FIELDS)) {
   $(id).addEventListener('input', () => {
-    selected()[key] = $(id).value; save();
+    selected()[key] = key === 'effectIntensity' ? Number($(id).value) : $(id).value;
+    if (key === 'entryCode') selected().checkedInAt = '';
+    save();
+    if (key === 'effectIntensity') $('intensityNote').textContent = { 1:'Leve', 2:'Normal', 3:'Intenso' }[selected().effectIntensity];
     $('savedNote').textContent = 'Salvo ✓ ' + new Date().toLocaleTimeString('pt-BR');
     renderList();
     if (key === 'model' || key === 'bride' || key === 'groom') fillAdminKeepFocus(id);
@@ -594,7 +680,9 @@ $('addInvite').addEventListener('click', () => {
   fillAdmin(); renderList(); toast('Novo convite criado 💌');
 });
 $('duplicateInvite').addEventListener('click', () => {
-  const copy = { ...selected(), id: uid() };
+  const copy = JSON.parse(JSON.stringify(selected()));
+  copy.id = uid(); copy.entryCode = genCode(); copy.checkedInAt = '';
+  copy.guests = (copy.guests || []).map(g => ({ ...g, id: uid(), code: genCode(), checkedInAt: '' }));
   state.invites.push(copy); state.selectedId = copy.id; save();
   fillAdmin(); renderList(); toast('Convite duplicado ✓');
 });
@@ -607,6 +695,305 @@ $('deleteInvite').addEventListener('click', () => {
 });
 $('previewInvite').addEventListener('click', () => { closeAdmin(); openViewer(selected()); });
 
+
+/* ===== Enviar o convite (WhatsApp, compartilhamento nativo e copiar link) ===== */
+function inviteLink(inv, guest) {
+  const payload = { ...inv, guest: guest ? guest.name : inv.guest,
+    entryCode: guest ? guest.code : inv.entryCode, guests: [], checkedInAt: '' };
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const base = location.origin === 'null' || location.protocol === 'file:'
+    ? 'https://rubensdj.github.io/convites-digitais/'
+    : location.origin + location.pathname;
+  return `${base}?convite=${encodeURIComponent(inv.id)}&codigo=${encodeURIComponent(payload.entryCode)}` +
+    (payload.guest ? `&convidado=${encodeURIComponent(payload.guest)}` : '') + `&c=${encoded}`;
+}
+function inviteMessage(inv, guest) {
+  const name = guest ? guest.name : inv.guest;
+  const code = guest ? guest.code : inv.entryCode;
+  return `${name ? `Olá, ${name}! ` : 'Olá! '}Você foi convidado(a) para o casamento de ${couple(inv)}! 💌\n` +
+    `📅 ${fmtDate(inv)}\n📍 ${place(inv)}\n` +
+    `🎟️ Seu código de entrada: ${code}\n` +
+    `Abra seu convite aqui: ${inviteLink(inv, guest)}`;
+}
+async function copyText(text, okMsg) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }
+  toast(okMsg || 'Link copiado ✓');
+}
+async function shareInvite(inv, guest, via) {
+  const text = inviteMessage(inv, guest);
+  if (via === 'whatsapp') {
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    return;
+  }
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: `Convite — ${couple(inv)}`, text, url: inviteLink(inv, guest) });
+      return;
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  await copyText(text, 'Mensagem com o link copiada — cole onde quiser enviar ✓');
+}
+
+/* ===== Baixar em PDF (gerado no navegador, sem servidor) ===== */
+function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+  const words = String(text || '').split(/\s+/); let line = '', lines = 0;
+  for (const word of words) {
+    const test = line ? line + ' ' + word : word;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      ctx.fillText(line, x, y); y += lineHeight; line = word;
+      if (++lines >= (maxLines || 99)) return y;
+    } else line = test;
+  }
+  if (line) { ctx.fillText(line, x, y); y += lineHeight; }
+  return y;
+}
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = src;
+  });
+}
+async function pdfPageImages(inv) {
+  try { await document.fonts.ready; } catch (e) { /* fontes do sistema */ }
+  const W = 1240, H = 1754;
+  const cover = document.createElement('canvas'); cover.width = W; cover.height = H;
+  const c = cover.getContext('2d');
+  c.fillStyle = '#171310'; c.fillRect(0, 0, W, H);
+  try {
+    const img = await loadImage(COVER_IMAGES[inv.model] || COVER_IMAGES.envelope);
+    const scale = Math.max(W / img.width, H / img.height);
+    const w = img.width * scale, h = img.height * scale;
+    c.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+  } catch (e) { /* capa sem foto */ }
+  const grad = c.createLinearGradient(0, H * .45, 0, H);
+  grad.addColorStop(0, 'rgba(10,8,5,0)'); grad.addColorStop(1, 'rgba(10,8,5,.88)');
+  c.fillStyle = grad; c.fillRect(0, 0, W, H);
+  c.strokeStyle = '#c9a24b'; c.lineWidth = 4; c.strokeRect(46, 46, W - 92, H - 92);
+  c.textAlign = 'center'; c.fillStyle = '#e9cf8f';
+  c.font = '600 44px Cinzel, serif';
+  c.fillText(initials(inv), W / 2, H - 560);
+  c.font = '34px Montserrat, sans-serif'; c.fillStyle = '#fff8e7';
+  c.fillText('CONVIDAMOS VOCÊ PARA NOSSO CASAMENTO', W / 2, H - 492);
+  c.font = '128px "Great Vibes", cursive'; c.fillStyle = '#f3d98b';
+  wrapText(c, `${inv.bride} e ${inv.groom}`, W / 2, H - 356, W - 220, 138, 2);
+  c.font = '500 40px Montserrat, sans-serif'; c.fillStyle = '#fff8e7';
+  wrapText(c, fmtDate(inv), W / 2, H - 196, W - 220, 52, 2);
+  wrapText(c, place(inv), W / 2, H - 122, W - 220, 52, 1);
+
+  const det = document.createElement('canvas'); det.width = W; det.height = H;
+  const d = det.getContext('2d');
+  d.fillStyle = '#fffaf0'; d.fillRect(0, 0, W, H);
+  d.strokeStyle = '#c9a24b'; d.lineWidth = 4; d.strokeRect(46, 46, W - 92, H - 92);
+  d.textAlign = 'center';
+  let y = 190;
+  d.fillStyle = '#8a6d2f'; d.font = '600 40px Cinzel, serif';
+  d.fillText(initials(inv), W / 2, y); y += 96;
+  d.fillStyle = '#4a3a18'; d.font = '104px "Great Vibes", cursive';
+  y = wrapText(d, `${inv.bride} e ${inv.groom}`, W / 2, y, W - 220, 112, 2) + 26;
+  d.font = 'italic 500 44px "Cormorant Garamond", serif'; d.fillStyle = '#5a4517';
+  y = wrapText(d, inv.message, W / 2, y, W - 260, 58, 5) + 44;
+  const block = (title, body) => {
+    d.fillStyle = '#8a6d2f'; d.font = '700 34px Cinzel, serif';
+    d.fillText(title.toUpperCase(), W / 2, y); y += 58;
+    d.fillStyle = '#33270f'; d.font = '500 42px "Cormorant Garamond", serif';
+    y = wrapText(d, body, W / 2, y, W - 260, 54, 4) + 40;
+  };
+  block('Quando', fmtDate(inv));
+  block('Onde', place(inv));
+  block('Dress code', inv.dress);
+  block('Manual do convidado', inv.manual);
+  d.fillStyle = '#8a6d2f'; d.font = '700 34px Cinzel, serif';
+  d.fillText('CÓDIGO DE ENTRADA', W / 2, y); y += 76;
+  d.fillStyle = '#33270f'; d.font = '700 72px Montserrat, sans-serif';
+  d.fillText(inv.entryCode || '', W / 2, y); y += 36;
+  const qrCanvas = document.createElement('canvas'); qrCanvas.width = 440; qrCanvas.height = 440;
+  drawQrCanvas(qrCanvas, inv.entryCode || '');
+  d.drawImage(qrCanvas, (W - 360) / 2, y, 360, 360); y += 404;
+  d.font = '32px Montserrat, sans-serif'; d.fillStyle = '#8a6d2f';
+  d.fillText('Apresente este código na portaria', W / 2, y);
+  return [cover, det].map(cv => cv.toDataURL('image/jpeg', .88));
+}
+function buildPdf(jpegDataUrls) {
+  const enc = new TextEncoder();
+  const chunks = []; let length = 0;
+  const push = data => { const b = typeof data === 'string' ? enc.encode(data) : data; chunks.push(b); length += b.length; };
+  const offsets = [];
+  const images = jpegDataUrls.map(url => {
+    const bin = atob(url.split(',')[1]);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  });
+  const pageW = 595, pageH = 842;
+  const objects = [];
+  objects[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+  objects[2] = `<< /Type /Pages /Kids [${images.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}] /Count ${images.length} >>`;
+  images.forEach((bytes, i) => {
+    const page = 3 + i * 3, content = page + 1, image = page + 2;
+    objects[page] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im${i} ${image} 0 R >> >> /Contents ${content} 0 R >>`;
+    const stream = `q ${pageW} 0 0 ${pageH} 0 0 cm /Im${i} Do Q`;
+    objects[content] = `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`;
+    objects[image] = { dict: `<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>`, bytes };
+  });
+  push('%PDF-1.4\n');
+  for (let n = 1; n < objects.length; n++) {
+    offsets[n] = length;
+    const obj = objects[n];
+    if (typeof obj === 'string') push(`${n} 0 obj\n${obj}\nendobj\n`);
+    else { push(`${n} 0 obj\n${obj.dict}\nstream\n`); push(obj.bytes); push('\nendstream\nendobj\n'); }
+  }
+  const xref = length;
+  push(`xref\n0 ${objects.length}\n0000000000 65535 f \n`);
+  for (let n = 1; n < objects.length; n++) push(String(offsets[n]).padStart(10, '0') + ' 00000 n \n');
+  push(`trailer\n<< /Size ${objects.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(chunks, { type: 'application/pdf' });
+}
+async function downloadPdf(inv) {
+  toast('Gerando o PDF do convite…');
+  try {
+    const blob = buildPdf(await pdfPageImages(inv));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `convite-${(inv.bride + '-' + inv.groom).toLowerCase().replace(/[^a-z0-9]+/gi, '-')}.pdf`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('PDF baixado ✓');
+  } catch (e) { toast('Não consegui gerar o PDF neste aparelho.'); }
+}
+
+/* ===== Portaria: códigos de entrada ===== */
+function findByCode(code) {
+  const wanted = normCode(code);
+  if (!wanted) return null;
+  for (const inv of state.invites) {
+    if (normCode(inv.entryCode) === wanted)
+      return { inv, guest: null, name: inv.guest || 'Convidado do convite', holder: inv };
+    for (const g of inv.guests || [])
+      if (normCode(g.code) === wanted) return { inv, guest: g, name: g.name, holder: g };
+  }
+  return null;
+}
+function renderEntries() {
+  const box = $('entryList'); if (!box) return;
+  box.innerHTML = state.entries.length
+    ? '<ul>' + state.entries.slice().reverse().map(e =>
+        `<li>✅ <strong>${esc(e.name)}</strong> · ${esc(e.code)} · ${new Date(e.at).toLocaleString('pt-BR')}</li>`).join('') + '</ul>'
+    : '<p class="muted">Nenhuma entrada registrada ainda.</p>';
+}
+function checkEntry(raw) {
+  const box = $('gateResult');
+  let code = String(raw || '').trim();
+  try {
+    const url = new URL(code);
+    code = url.searchParams.get('codigo') || code;
+  } catch (e) { /* não é link */ }
+  const match = code.match(/ZR-[A-Z0-9]{6}/i);
+  if (match) code = match[0];
+  const found = findByCode(code);
+  if (!found) {
+    box.innerHTML = `<div class="gate-bad">❌ Código não encontrado: <strong>${esc(normCode(code) || '—')}</strong><br>Confira o código e tente de novo.</div>`;
+    return;
+  }
+  if (found.holder.checkedInAt) {
+    box.innerHTML = `<div class="gate-warn">⚠️ <strong>${esc(found.name)}</strong> já entrou.<br>Entrada registrada em ${new Date(found.holder.checkedInAt).toLocaleString('pt-BR')} · código ${esc(normCode(code))}</div>`;
+    return;
+  }
+  found.holder.checkedInAt = new Date().toISOString();
+  state.entries.push({ id: uid(), inviteId: found.inv.id, name: found.name,
+    code: normCode(code), at: found.holder.checkedInAt });
+  save(); renderEntries(); renderGuests();
+  box.innerHTML = `<div class="gate-ok">✅ Entrada liberada!<br><strong>${esc(found.name)}</strong> · ${esc(couple(found.inv))}<br>Código ${esc(normCode(code))} marcado como usado.</div>`;
+}
+let scanStream = null, scanTimer = null;
+function stopScan() {
+  clearInterval(scanTimer);
+  if (scanStream) scanStream.getTracks().forEach(t => t.stop());
+  scanStream = null;
+  const v = $('gateVideo'); if (v) { v.hidden = true; v.srcObject = null; }
+}
+async function startScan() {
+  const video = $('gateVideo');
+  if (!('BarcodeDetector' in window) || !navigator.mediaDevices) {
+    toast('Este aparelho não escaneia QR por aqui — digite o código.');
+    $('gateCode').focus(); return;
+  }
+  try {
+    scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    video.srcObject = scanStream; video.hidden = false;
+    await video.play();
+    const detector = new BarcodeDetector({ formats: ['qr_code'] });
+    scanTimer = setInterval(async () => {
+      try {
+        const codes = await detector.detect(video);
+        if (codes.length) {
+          stopScan();
+          $('gateCode').value = codes[0].rawValue;
+          checkEntry(codes[0].rawValue);
+        }
+      } catch (e) { /* continua tentando */ }
+    }, 450);
+  } catch (e) { toast('Não consegui abrir a câmera — digite o código.'); }
+}
+function openGate() { renderEntries(); $('gate').hidden = false; document.body.style.overflow = 'hidden'; $('gateCode').focus(); }
+function closeGate() { stopScan(); $('gate').hidden = true; document.body.style.overflow = ''; }
+
+/* ===== Botões novos e link recebido ===== */
+function bindNewFeatures() {
+  const cur = () => currentInvite || selected();
+  $('shareWhats').addEventListener('click', () => shareInvite(cur(), null, 'whatsapp'));
+  $('shareNative').addEventListener('click', () => shareInvite(cur()));
+  $('copyLink').addEventListener('click', () => copyText(inviteLink(cur())));
+  $('downloadPdf').addEventListener('click', () => downloadPdf(cur()));
+  $('adminWhats').addEventListener('click', () => shareInvite(selected(), null, 'whatsapp'));
+  $('adminShare').addEventListener('click', () => shareInvite(selected()));
+  $('adminCopy').addEventListener('click', () => copyText(inviteLink(selected())));
+  $('adminPdf').addEventListener('click', () => downloadPdf(selected()));
+  $('regenCode').addEventListener('click', () => {
+    const inv = selected();
+    inv.entryCode = genCode(); inv.checkedInAt = ''; save(); fillAdmin();
+    toast('Novo código de entrada: ' + inv.entryCode);
+  });
+  $('addGuest').addEventListener('click', () => {
+    const name = $('newGuestName').value.trim();
+    if (!name) { toast('Escreva o nome do convidado.'); return; }
+    selected().guests.push({ id: uid(), name, code: genCode(), checkedInAt: '' });
+    $('newGuestName').value = ''; save(); renderGuests();
+    toast('Código criado para ' + name + ' 🎟️');
+  });
+  $('newGuestName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('addGuest').click(); } });
+  $('openGateTop').addEventListener('click', openGate);
+  $('openGateAdmin').addEventListener('click', () => { closeAdmin(); openGate(); });
+  $('gateClose').addEventListener('click', closeGate);
+  $('gate').addEventListener('click', e => { if (e.target === $('gate')) closeGate(); });
+  $('gateForm').addEventListener('submit', e => { e.preventDefault(); checkEntry($('gateCode').value); $('gateCode').select(); });
+  $('gateScan').addEventListener('click', startScan);
+}
+function openFromLink() {
+  const params = new URLSearchParams(location.search);
+  const encoded = params.get('c');
+  if (encoded) {
+    try {
+      const json = decodeURIComponent(escape(atob(encoded.replace(/-/g, '+').replace(/_/g, '/'))));
+      const inv = { ...defaultInvite('envelope'), ...JSON.parse(json) };
+      openViewer(inv);
+      return;
+    } catch (e) { /* link inválido: abre a página normal */ }
+  }
+  const code = params.get('codigo');
+  if (code) {
+    const found = findByCode(code);
+    if (found) {
+      const inv = { ...found.inv, guest: params.get('convidado') || found.name, entryCode: normCode(code) };
+      openViewer(inv);
+    }
+  }
+}
+
 /* ===== Toast e início ===== */
 let toastTimer = null;
 function toast(msg) {
@@ -614,6 +1001,6 @@ function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 3400);
 }
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeViewer(); if (!$('admin').hidden) closeAdmin(); }
+  if (e.key === 'Escape') { closeViewer(); if (!$('admin').hidden) closeAdmin(); if (!$('gate').hidden) closeGate(); }
 });
-save(); renderGallery(); renderList();
+save(); renderGallery(); renderList(); bindNewFeatures(); openFromLink();

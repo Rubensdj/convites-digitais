@@ -567,3 +567,75 @@ footer{text-align:center;padding:3rem 1rem 3.6rem;opacity:.85;border-top:1px sol
 .reveal-scroll{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.25,1)}
 .reveal-scroll.in{opacity:1;transform:none}
 .map-btn{display:inline-block;margin-top:1rem;text-decoration:none}
+
+/* ===== Mais efeitos ===== */
+.fx span.sway{animation-name:swayFall}
+.fx span.spin-fall{animation-name:fall}
+.fx span.rise{top:auto!important;bottom:-6%;animation-name:riseFx}
+.fx span.twinkle{animation-name:twinkleFall;color:#f3d98b}
+.fx span.flutter{animation-name:flutter}
+.fx span.burst{animation-name:burstFx}
+.fx span.bubble{color:rgba(210,235,255,.9)}
+.fx span.gold-fx{color:#f3d98b}
+.fx span.bokeh-dot{width:34px;height:34px;border-radius:50%;animation-name:bokehFloat;
+  background:radial-gradient(circle,rgba(255,240,200,.75),rgba(255,210,120,.22) 55%,transparent 72%);
+  filter:blur(1px)}
+.fx span.light-ray{width:90px;height:130%;top:-15%!important;animation-name:raySweep;
+  background:linear-gradient(100deg,transparent,rgba(255,236,180,.28),transparent);
+  transform:rotate(14deg);filter:blur(3px)}
+@keyframes swayFall{0%{transform:translate3d(0,-8vh,0) rotate(0)}25%{transform:translate3d(4vw,24vh,0) rotate(70deg)}
+  50%{transform:translate3d(-3vw,52vh,0) rotate(-50deg)}75%{transform:translate3d(3vw,80vh,0) rotate(60deg)}
+  100%{transform:translate3d(0,110vh,0) rotate(120deg)}}
+@keyframes twinkleFall{0%{transform:translate3d(0,-8vh,0) scale(.5);opacity:0}18%{opacity:1}
+  50%{transform:translate3d(2vw,50vh,0) scale(1.25) rotate(90deg);opacity:.65}
+  100%{transform:translate3d(-2vw,110vh,0) scale(.6) rotate(180deg);opacity:0}}
+@keyframes flutter{0%{transform:translate3d(-8vw,10vh,0) rotate(-12deg) scaleX(1)}
+  25%{transform:translate3d(24vw,-6vh,0) rotate(14deg) scaleX(.55)}
+  50%{transform:translate3d(52vw,12vh,0) rotate(-10deg) scaleX(1)}
+  75%{transform:translate3d(80vw,-8vh,0) rotate(12deg) scaleX(.55)}
+  100%{transform:translate3d(112vw,8vh,0) rotate(-8deg) scaleX(1)}}
+@keyframes burstFx{0%{transform:scale(.2) rotate(0);opacity:0}12%{opacity:1}
+  32%{transform:scale(1.9) rotate(50deg);opacity:1}55%{transform:scale(1.1) rotate(110deg);opacity:.35}
+  100%{transform:scale(.4) translateY(16vh) rotate(180deg);opacity:0}}
+@keyframes bokehFloat{0%{transform:translate3d(0,12vh,0) scale(.7);opacity:0}20%{opacity:.9}
+  100%{transform:translate3d(4vw,-70vh,0) scale(1.5);opacity:0}}
+@keyframes raySweep{0%{transform:translateX(-30vw) rotate(14deg);opacity:0}25%{opacity:1}
+  70%{opacity:.8}100%{transform:translateX(46vw) rotate(14deg);opacity:0}}
+
+/* ===== Enviar, PDF, códigos e portaria ===== */
+.viewer-actions{position:absolute;left:.7rem;right:4.6rem;bottom:.7rem;z-index:9;
+  display:flex;gap:.45rem;flex-wrap:wrap}
+.viewer-actions .btn{padding:.52rem .85rem;font-size:.78rem;background:rgba(10,8,5,.55);
+  color:#fff8e7;border-color:rgba(233,207,143,.65);backdrop-filter:blur(6px)}
+.viewer-actions .btn-gold{background:var(--foil);color:#241a05}
+.entry-code{font-family:Montserrat,sans-serif!important;font-weight:700;letter-spacing:.24em;
+  font-size:1.7rem!important;color:var(--gold-3)}
+.theme-blue .entry-code,.theme-dark .entry-code{color:var(--gold-2)}
+.share-box{padding:1.1rem;border-radius:16px;border:1px solid rgba(201,162,75,.3);
+  background:rgba(255,255,255,.035);display:grid;gap:.8rem}
+.share-box h3{font-family:Cinzel,serif;font-size:.9rem;letter-spacing:.12em;color:var(--gold-2)}
+.share-box .muted{font-size:.86rem;opacity:.75}
+.share-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.range-note{font-size:.78rem;letter-spacing:.08em;text-transform:none;color:var(--ivory);opacity:.8}
+.guest-add{display:flex;gap:.6rem}
+.guest-add input{flex:1;font:inherit;padding:.78rem 1rem;border-radius:12px;
+  border:1px solid rgba(201,162,75,.4);background:rgba(255,255,255,.06);color:var(--ivory);outline:none}
+.guest-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;
+  padding:.75rem .9rem;border-radius:12px;background:rgba(255,255,255,.045);
+  border:1px solid rgba(201,162,75,.25)}
+.guest-row strong{display:block;font-family:"Cormorant Garamond",serif;font-size:1.12rem}
+.guest-code{font-size:.8rem;letter-spacing:.14em;opacity:.8}
+.guest-actions{display:flex;gap:.45rem;flex-wrap:wrap}
+.btn-sm{padding:.42rem .8rem;font-size:.8rem}
+.gate-box{width:min(640px,97vw)}
+.gate-form{display:flex;gap:.6rem;flex-wrap:wrap}
+.gate-form input{flex:1;min-width:180px;font:inherit;font-size:1.1rem;letter-spacing:.14em;
+  text-transform:uppercase;padding:.85rem 1rem;border-radius:12px;
+  border:1px solid rgba(201,162,75,.45);background:rgba(255,255,255,.06);color:var(--ivory);outline:none}
+#gateVideo{width:100%;max-height:46dvh;object-fit:cover;border-radius:16px;margin-top:1rem;
+  border:1px solid rgba(201,162,75,.5)}
+.gate-result{margin-top:1rem}
+.gate-ok,.gate-warn,.gate-bad{padding:1.1rem 1.2rem;border-radius:16px;line-height:1.65;font-size:1.02rem}
+.gate-ok{background:rgba(46,140,80,.22);border:1px solid rgba(110,220,160,.6)}
+.gate-warn{background:rgba(190,140,30,.2);border:1px solid rgba(240,200,100,.65)}
+.gate-bad{background:rgba(170,45,45,.2);border:1px solid rgba(255,130,110,.6)}

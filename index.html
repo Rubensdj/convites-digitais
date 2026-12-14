@@ -23,6 +23,7 @@
   <nav>
     <a href="#modelos">Modelos</a>
     <a href="#meus-convites">Meus convites</a>
+    <button class="btn btn-ghost" id="openGateTop" type="button">Portaria</button>
     <button class="btn btn-gold" id="openAdminTop" type="button">Painel adm</button>
   </nav>
 </header>
@@ -72,6 +73,12 @@
   <button class="viewer-close" id="viewerClose" type="button" aria-label="Fechar convite">✕</button>
   <div class="phone">
     <button class="music-btn" id="musicBtn" type="button" aria-label="Tocar música">♪̸</button>
+  <div class="viewer-actions" id="viewerActions">
+    <button class="btn btn-gold" id="shareWhats" type="button">Enviar no WhatsApp</button>
+    <button class="btn btn-ghost" id="shareNative" type="button">Enviar convite</button>
+    <button class="btn btn-ghost" id="copyLink" type="button">Copiar link</button>
+    <button class="btn btn-ghost" id="downloadPdf" type="button">Baixar em PDF</button>
+  </div>
     <div class="invite-stage" id="inviteStage"></div>
   </div>
 </div>
@@ -126,9 +133,64 @@
               <option value="coracoes">Corações subindo</option>
               <option value="estrelas">Estrelas</option>
               <option value="confete">Confete</option>
+              <option value="borboletas">Borboletas</option>
+              <option value="neve">Neve dourada</option>
+              <option value="fogos">Fogos de artifício</option>
+              <option value="bolhas">Bolhas</option>
+              <option value="bokeh">Luzes bokeh</option>
+              <option value="raios">Raios de luz</option>
               <option value="nenhum">Sem efeito</option>
             </select>
           </label>
+        </div>
+        <div class="row">
+          <label>Segundo efeito (combinar)
+            <select id="fEffect2">
+              <option value="nenhum">Nenhum</option>
+              <option value="petalas">Pétalas caindo</option>
+              <option value="brilhos">Brilhos dourados</option>
+              <option value="coracoes">Corações subindo</option>
+              <option value="estrelas">Estrelas</option>
+              <option value="confete">Confete</option>
+              <option value="borboletas">Borboletas</option>
+              <option value="neve">Neve dourada</option>
+              <option value="fogos">Fogos de artifício</option>
+              <option value="bolhas">Bolhas</option>
+              <option value="bokeh">Luzes bokeh</option>
+              <option value="raios">Raios de luz</option>
+            </select>
+          </label>
+          <label>Intensidade dos efeitos
+            <input id="fEffectIntensity" type="range" min="1" max="3" step="1">
+            <span class="range-note" id="intensityNote">Normal</span>
+          </label>
+        </div>
+        <div class="row">
+          <label>Código de entrada do convite
+            <input id="fEntryCode" type="text" autocomplete="off" spellcheck="false">
+          </label>
+          <label>&nbsp;
+            <button class="btn btn-ghost" type="button" id="regenCode">Gerar novo código</button>
+          </label>
+        </div>
+        <div class="share-box">
+          <h3>Enviar este convite</h3>
+          <div class="share-actions">
+            <button class="btn btn-gold" type="button" id="adminWhats">WhatsApp</button>
+            <button class="btn btn-ghost" type="button" id="adminShare">Enviar convite</button>
+            <button class="btn btn-ghost" type="button" id="adminCopy">Copiar link</button>
+            <button class="btn btn-ghost" type="button" id="adminPdf">Baixar em PDF</button>
+          </div>
+        </div>
+        <div class="share-box">
+          <h3>Convidados e códigos de entrada</h3>
+          <p class="muted">Cada convidado ganha um código único para apresentar na portaria, com QR Code no convite dele.</p>
+          <div class="guest-add">
+            <input id="newGuestName" type="text" placeholder="Nome do convidado" autocomplete="off">
+            <button class="btn btn-gold" type="button" id="addGuest">Adicionar</button>
+          </div>
+          <div id="guestList"></div>
+          <button class="btn btn-ghost btn-block" type="button" id="openGateAdmin">Abrir conferência da portaria</button>
         </div>
         <label>Dress code
           <input id="fDress" type="text" autocomplete="off">
@@ -147,7 +209,32 @@
   </div>
 </div>
 
+<!-- Portaria: conferência de códigos de entrada -->
+<div class="admin gate" id="gate" hidden role="dialog" aria-modal="true" aria-label="Portaria — conferência de entrada">
+  <div class="admin-box gate-box">
+    <div class="admin-head">
+      <div>
+        <h2>Portaria</h2>
+        <p>Digite ou escaneie o código de entrada do convidado para validar e marcar a entrada.</p>
+      </div>
+      <button class="icon-btn" id="gateClose" type="button" aria-label="Fechar portaria">✕</button>
+    </div>
+    <form class="gate-form" id="gateForm">
+      <input id="gateCode" type="text" placeholder="Ex.: ZR-7K4P9Q" autocomplete="off" spellcheck="false" aria-label="Código de entrada">
+      <button class="btn btn-gold" type="submit">Conferir entrada</button>
+      <button class="btn btn-ghost" type="button" id="gateScan">Escanear QR Code</button>
+    </form>
+    <video id="gateVideo" playsinline muted hidden></video>
+    <div class="gate-result" id="gateResult" aria-live="polite"></div>
+    <div class="rsvp-box">
+      <h3>Entradas registradas neste aparelho</h3>
+      <div id="entryList"><p class="muted">Nenhuma entrada registrada ainda.</p></div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script src="assets.js"></script>
 <script src="app.js"></script>
 </body>
