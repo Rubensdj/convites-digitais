@@ -1,1 +1,38 @@
-# convites-digitais
+# Convites Digitais Premium 💌
+
+Página de convites digitais de casamento **personalizados e editáveis**, com painel adm e acabamento premium. Site estático, sem build: é só abrir o `index.html` ou publicar em qualquer hospedagem estática (GitHub Pages, Netlify, Vercel etc.).
+
+Casal padrão: **Zaya Souza & Rubens** — data e local ficam como "a definir" até serem preenchidos no painel adm.
+
+## Modelos
+
+1. **Envelope Azul Royal** — envelope em tela cheia com relevo floral azul sobre azul, abas em X e selo de cera com o monograma do casal, que abre ao toque.
+2. **Modelo Livro** — capa elegante com foto de casamento ao ar livre, iniciais e nomes em caligrafia, páginas que viram, manual do convidado e dress code.
+3. **Luxo com Laço** — fundo branco, laço de cetim enorme, iniciais douradas, dress code e confirmação de presença.
+4. **Igreja em Relevo** — fachada de igreja branca esculpida com flores, nome de cada convidado no topo, sino que abre as portas, contagem regressiva, dress code, confirmação de presença e QR Code do local.
+5. **Elegante Tela Cheia** — foto ocupando a tela, nomes em caligrafia, data e contagem regressiva, sem exagero.
+
+## Recursos
+
+- Galeria com os 5 modelos e prévia completa em moldura de celular
+- Abertura e efeitos em cada modelo: pétalas caindo, brilhos dourados, corações subindo, estrelas e confete
+- **Painel adm editável**: modelo, nomes, data, horário, local, cidade, mensagem, nome do convidado, efeito, dress code e manual do convidado
+- Adicionar, duplicar e excluir convites
+- Contagem regressiva ao vivo, QR Code do local e confirmação de presença (RSVP)
+- Tudo salvo no navegador (`localStorage`) — sem servidor e sem banco de dados
+
+## Arquivos
+
+| Arquivo | Descrição |
+| --- | --- |
+| `index.html` | Estrutura da página, galeria, visualizador e painel adm |
+| `styles.css` | Visual premium (preto & ouro), cenas dos modelos e efeitos |
+| `app.js` | Modelos, estado, painel adm, RSVP, contagem e efeitos |
+
+## Como usar
+
+1. Abra `index.html` no navegador (ou publique a pasta).
+2. Toque em um modelo da galeria para ver a prévia, ou em **Painel adm** para editar.
+3. Preencha data, local e os textos — as alterações salvam automaticamente neste navegador.
+
+> Observação: como é um site estático, os convites editados e as confirmações ficam salvos apenas no navegador de quem editou. Para compartilhar com convidados e receber confirmações de verdade, publique a página e conecte um serviço de formulários/banco de dados.

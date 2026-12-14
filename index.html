@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convites Digitais Premium — Zaya Souza &amp; Rubens</title>
+<meta name="description" content="Página de convites digitais de casamento personalizados e editáveis, com painel adm e modelos premium.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand">
+    <div class="crest" aria-hidden="true"><span>Z</span><i>&amp;</i><span>R</span></div>
+    <div>
+      <strong>Convites Digitais</strong>
+      <small>Coleção Premium</small>
+    </div>
+  </div>
+  <nav>
+    <a href="#modelos">Modelos</a>
+    <a href="#meus-convites">Meus convites</a>
+    <button class="btn btn-gold" id="openAdminTop" type="button">Painel adm</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">✦ Convites de casamento interativos ✦</p>
+    <h1>Uma coleção <em>premium</em><br>para o grande dia</h1>
+    <p class="hero-sub">Envelope lacrado, livro que vira páginas, luxo com laço, igreja que abre no sino e foto tela cheia — todos personalizados e editáveis no painel adm.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold btn-lg" href="#modelos">Ver os modelos</a>
+      <button class="btn btn-ghost btn-lg" id="openAdminHero" type="button">Editar no painel adm</button>
+    </div>
+    <div class="stats">
+      <div><strong id="statModels">5</strong><span>modelos premium</span></div>
+      <div><strong id="statInvites">1</strong><span>convites criados</span></div>
+      <div><strong id="statRsvps">0</strong><span>confirmações</span></div>
+    </div>
+  </section>
+
+  <section id="modelos" class="section">
+    <div class="section-head">
+      <p class="eyebrow">Galeria</p>
+      <h2>Modelos de convite</h2>
+      <p>Toque em um modelo para abrir a prévia completa, com abertura e efeitos.</p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section id="meus-convites" class="section">
+    <div class="section-head">
+      <p class="eyebrow">Gerenciamento</p>
+      <h2>Meus convites</h2>
+      <p>Crie, duplique, edite e exclua convites. Tudo fica salvo neste navegador.</p>
+    </div>
+    <div class="invite-list" id="inviteList"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="crest small" aria-hidden="true"><span>Z</span><i>&amp;</i><span>R</span></div>
+  <p>Convites Digitais Premium — feito com carinho para Zaya Souza &amp; Rubens.</p>
+</footer>
+
+<!-- Visualizador do convite -->
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Prévia do convite">
+  <button class="viewer-close" id="viewerClose" type="button" aria-label="Fechar convite">✕</button>
+  <div class="phone">
+    <div class="phone-notch" aria-hidden="true"></div>
+    <div class="invite-stage" id="inviteStage"></div>
+  </div>
+</div>
+
+<!-- Painel adm -->
+<div class="admin" id="admin" hidden role="dialog" aria-modal="true" aria-label="Painel administrativo">
+  <div class="admin-box">
+    <div class="admin-head">
+      <div>
+        <h2>Painel adm</h2>
+        <p>Edite os convites. As alterações salvam automaticamente neste navegador.</p>
+      </div>
+      <button class="icon-btn" id="adminClose" type="button" aria-label="Fechar painel">✕</button>
+    </div>
+    <div class="admin-grid">
+      <aside class="admin-side">
+        <button class="btn btn-gold btn-block" id="addInvite" type="button">＋ Novo convite</button>
+        <div id="adminList" class="admin-list"></div>
+        <div class="rsvp-box">
+          <h3>Confirmações de presença</h3>
+          <div id="rsvpList"><p class="muted">Nenhuma confirmação ainda.</p></div>
+        </div>
+      </aside>
+      <form class="admin-form" id="adminForm">
+        <label>Modelo
+          <select id="fModel"></select>
+        </label>
+        <div class="row">
+          <label>Nome dela <input id="fBride" type="text" autocomplete="off"></label>
+          <label>Nome dele <input id="fGroom" type="text" autocomplete="off"></label>
+        </div>
+        <div class="row">
+          <label>Data <input id="fDate" type="date"></label>
+          <label>Horário <input id="fTime" type="time"></label>
+        </div>
+        <div class="row">
+          <label>Local <input id="fVenue" type="text" placeholder="A definir" autocomplete="off"></label>
+          <label>Cidade <input id="fCity" type="text" placeholder="A definir" autocomplete="off"></label>
+        </div>
+        <label>Mensagem
+          <textarea id="fMessage" rows="3"></textarea>
+        </label>
+        <div class="row">
+          <label>Nome do convidado (igreja)
+            <input id="fGuest" type="text" placeholder="Convidado especial" autocomplete="off">
+          </label>
+          <label>Efeito especial
+            <select id="fEffect">
+              <option value="auto">Automático do modelo</option>
+              <option value="petalas">Pétalas caindo</option>
+              <option value="brilhos">Brilhos dourados</option>
+              <option value="coracoes">Corações subindo</option>
+              <option value="estrelas">Estrelas</option>
+              <option value="confete">Confete</option>
+              <option value="nenhum">Sem efeito</option>
+            </select>
+          </label>
+        </div>
+        <label>Dress code
+          <input id="fDress" type="text" autocomplete="off">
+        </label>
+        <label>Manual do convidado
+          <textarea id="fManual" rows="3"></textarea>
+        </label>
+        <div class="admin-actions">
+          <button class="btn btn-gold" type="button" id="previewInvite">Ver prévia</button>
+          <button class="btn btn-ghost" type="button" id="duplicateInvite">Duplicar</button>
+          <button class="btn btn-danger" type="button" id="deleteInvite">Excluir</button>
+        </div>
+        <p class="saved-note" id="savedNote" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
