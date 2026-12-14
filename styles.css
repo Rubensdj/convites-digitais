@@ -480,3 +480,90 @@ footer{text-align:center;padding:3rem 1rem 3.6rem;opacity:.85;border-top:1px sol
 .thumb .cover-photo-model{min-height:100%;padding:1rem .7rem 1.2rem}
 .thumb .seal-photo{width:54px;height:54px;font-size:1rem;margin-top:30%}
 .thumb .cover-img img{animation:none}
+
+/* ===== Experiência tela cheia fiel aos reels ===== */
+.viewer{padding:0;background:#000}
+.phone{width:min(480px,100vw);height:100dvh;border-radius:0;border:none;box-shadow:0 0 90px rgba(0,0,0,.9)}
+.phone-notch{display:none}
+.invite-stage{overflow:hidden}
+.invite-stage.opened-stage{overflow-y:auto}
+.cover{min-height:100dvh;height:100dvh;padding:3.4rem 1.6rem 2.6rem;cursor:pointer}
+.thumb .cover{min-height:100%;height:100%}
+.cover-hint{position:absolute;bottom:2rem;left:0;right:0;text-align:center;z-index:5;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.75)}
+.cover-hint.dark{color:#6d5626;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.sound-hint{position:absolute;bottom:.9rem;left:0;right:0;text-align:center;z-index:5;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:#8a6d2f}
+.music-btn{position:absolute;bottom:1.1rem;right:1.1rem;z-index:9;width:3rem;height:3rem;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(233,207,143,.8);background:rgba(10,8,5,.55);color:#f0d48a;font-size:1.25rem;backdrop-filter:blur(6px)}
+.music-btn.playing{animation:spinDisc 5s linear infinite}
+@keyframes spinDisc{to{transform:rotate(360deg)}}
+.viewer-close{background:rgba(10,8,5,.45);backdrop-filter:blur(6px)}
+
+/* envelope e igreja: as duas metades abrem como portas */
+.split{position:absolute;top:0;bottom:0;width:50.5%;z-index:2;background-size:200% 100%;background-repeat:no-repeat;
+  transition:transform 1.45s cubic-bezier(.65,0,.25,1),opacity 1.45s;pointer-events:none}
+.split-l{left:0;background-position:left center}
+.split-r{right:0;background-position:right center}
+.cover-envelope .cover-img,.cover-igreja .cover-img{opacity:0}
+.cover-envelope.opening .split-l,.cover-igreja.opening .split-l{transform:translateX(-103%)}
+.cover-envelope.opening .split-r,.cover-igreja.opening .split-r{transform:translateX(103%)}
+.cover-gone{display:none!important}
+.seal-photo{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%);z-index:6}
+.cover-envelope.opening .seal-photo{opacity:0;transform:translate(-50%,-50%) scale(1.7) rotate(16deg)}
+.cover-envelope .tap-hint{margin:0}
+
+/* livro: composição da capa do reel */
+.cover-book{justify-content:flex-start;text-align:center;cursor:default}
+.cover-book .mono{margin-top:4vh;font-size:2.4rem}
+.cover-book .invite-line{margin-top:1rem;letter-spacing:.3em}
+.cover-book .names{margin-top:1.1rem;font-size:clamp(2.7rem,11vw,3.8rem)}
+.cover-book .date-line{margin-top:auto;margin-bottom:4.5rem}
+.cover-book.opening{transform-origin:left center;animation:bookOpen 1.05s cubic-bezier(.6,0,.3,1) forwards}
+@keyframes bookOpen{to{transform:perspective(1100px) rotateY(-84deg);opacity:.15}}
+.page-curl-btn{position:absolute;right:0;bottom:0;width:150px;height:150px;z-index:7;border:none;cursor:grab;background:transparent}
+.page-curl-btn::before{content:"";position:absolute;right:0;bottom:0;width:118px;height:118px;
+  background:linear-gradient(315deg,transparent 49%,rgba(0,0,0,.32) 50%,#fffdf6 57%,#efe4c8 80%,#d8c69c);
+  clip-path:polygon(100% 0,100% 100%,0 100%);filter:drop-shadow(-10px -10px 16px rgba(0,0,0,.45));
+  animation:curlPulse 2.8s ease-in-out infinite;transform-origin:bottom right}
+.page-curl-btn span{position:absolute;right:.55rem;bottom:1.7rem;transform:rotate(-45deg);transform-origin:center;
+  font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:#6d5626;font-weight:700}
+.thumb .page-curl-btn{width:70px;height:70px}.thumb .page-curl-btn::before{width:56px;height:56px}
+.thumb .page-curl-btn span{display:none}
+
+/* luxo: iniciais acima, laço central, nomes abaixo */
+.cover-luxo{justify-content:flex-start;text-align:center}
+.cover-luxo .mono{margin-top:5vh;font-size:2.6rem}
+.cover-luxo .names{margin-top:auto;color:#3d2f14}
+.cover-luxo .invite-line{margin-top:.9rem;margin-bottom:3.6rem}
+.cover-luxo .frame,.cover-luxo .corner{display:none}
+.cover-luxo.opening .cover-img img{transform:scale(1.35);filter:brightness(1.25);transition:transform 1s ease,filter 1s ease}
+.thumb .cover-luxo .mono{margin-top:0;font-size:1.5rem}
+
+/* igreja: convidado no topo, sino sobre a porta */
+.cover-igreja{justify-content:flex-start;text-align:center;cursor:default}
+.cover-igreja .invite-line{margin-top:2vh}
+.cover-igreja .frame,.cover-igreja .corner{display:none}
+.bell-btn{position:absolute;left:50%;bottom:17%;transform:translateX(-50%);width:74px;height:74px;padding:14px;z-index:7}
+.bell-btn svg{width:100%;height:100%;display:block}
+.cover-igreja .cover-hint{bottom:3.4rem}
+.thumb .bell-btn{width:44px;height:44px;padding:8px;bottom:14%}
+.door-glow{z-index:3}
+
+/* elegante: nomes à esquerda, contagem na capa */
+.cover-foto{align-items:flex-start;text-align:left}
+.cover-foto .frame,.cover-foto .corner{display:none}
+.cover-foto .mono{margin-top:6vh;font-size:2rem}
+.cover-foto .names{margin-top:1.2rem}
+.cover-foto .date-line{margin-top:1rem}
+.cover-count{margin-top:1.4rem}
+.cover-count .countdown{justify-content:flex-start}
+.cover-foto .cover-hint{text-align:left;left:1.6rem}
+.thumb .cover-foto .mono{margin-top:0}
+
+/* interior */
+.inner-hero{padding:1rem 0 .4rem}
+.inner-hero .mono{font-size:1.7rem}
+.inner-hero .invite-line{margin:.9rem 0 .4rem;opacity:.85}
+.inner-hero .date-line{color:inherit;text-shadow:none}
+.reveal-scroll{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.25,1)}
+.reveal-scroll.in{opacity:1;transform:none}
+.map-btn{display:inline-block;margin-top:1rem;text-decoration:none}

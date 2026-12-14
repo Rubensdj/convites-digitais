@@ -227,51 +227,52 @@ function sparkles(n) {
   return s;
 }
 
-/* ===== Capas por modelo ===== */
+/* ===== Capas fiéis aos reels: tela cheia, sem botões genéricos ===== */
+const bellSvg = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6a4 4 0 0 1 4 4c8 2 13 9 13 19 0 9 3 14 6 17H9c3-3 6-8 6-17 0-10 5-17 13-19a4 4 0 0 1 4-4Z" fill="url(#bellGold)"/><circle cx="32" cy="53" r="5" fill="url(#bellGold)"/><defs><linearGradient id="bellGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#8a6d2f"/></linearGradient></defs></svg>`;
 function coverHtml(inv, mini) {
-  const open = mini ? '' : ' data-open';
   const img = model => `<div class="cover-img"><img src="${COVER_IMAGES[model]}" alt="" ${mini ? 'loading="lazy"' : ''}></div><div class="cover-shade"></div>`;
+  const hint = mini ? '' : ' data-open';
   switch (inv.model) {
-    case 'envelope': return `<section class="cover cover-envelope cover-photo-model">
+    case 'envelope': return `<section class="cover cover-envelope cover-photo-model" ${hint} role="button" aria-label="Toque no selo para abrir">
       ${img('envelope')}
-      <p class="invite-line reveal">✦ Você foi convidado ✦</p>
-      <button class="seal-photo reveal d1" type="button"${open} aria-label="Abrir o envelope">${esc(initials(inv))}</button>
-      <p class="tap-hint reveal d2">Toque no selo para abrir</p>
-      <div class="names gold-text reveal d3">${namesHtml(inv)}</div>
+      <div class="split split-l" style="background-image:url(${COVER_IMAGES.envelope})"></div>
+      <div class="split split-r" style="background-image:url(${COVER_IMAGES.envelope})"></div>
+      <button class="seal-photo" type="button" tabindex="-1" aria-hidden="true">${esc(initials(inv))}</button>
+      <p class="tap-hint cover-hint">Toque no selo para abrir</p>
       <div class="shine"></div></section>`;
     case 'livro': return `<section class="cover cover-book cover-photo-model">
-      ${img('livro')}<div class="spine"></div><div class="ribbon"></div>
-      <div class="mono gold-text reveal">${esc(initials(inv))}</div>
-      <p class="invite-line reveal d1">Convidamos você para<br>nosso casamento</p>
-      <div class="names reveal d2">${namesHtml(inv)}</div>
-      <p class="date-line reveal d3">${esc(fmtDate(inv))}</p>
-      ${mini ? '<p class="tap-hint">Puxe aqui para abrir ›</p>'
-             : `<button class="btn btn-gold open-btn" type="button" data-open>Abrir o livro 📖</button>`}
-      <div class="page-curl"></div><div class="shine"></div></section>`;
-    case 'luxo': return `<section class="cover cover-luxo cover-photo-model">
-      ${img('luxo')}${frame}${sparkles(14)}
+      ${img('livro')}
       <div class="mono gold-text reveal">${esc(initials(inv))}</div>
       <p class="invite-line reveal d1">Convidamos você para nosso casamento</p>
-      <div class="names reveal d2">${namesHtml(inv)}</div>
-      ${mini ? '' : '<button class="btn btn-gold open-btn" type="button" data-open>Desatar o laço 🎀</button>'}
+      <div class="names reveal d2">${esc(inv.bride)} <span class="amp">e</span> ${esc(inv.groom)}</div>
+      <p class="date-line reveal d3">${esc(fmtDate(inv))}</p>
+      <button class="page-curl-btn" type="button" ${hint} aria-label="Puxe aqui para abrir"><span>Puxe aqui</span></button>
+      <div class="shine"></div></section>`;
+    case 'luxo': return `<section class="cover cover-luxo cover-photo-model" ${hint} role="button" aria-label="Toque para abrir">
+      ${img('luxo')}
+      <div class="mono gold-text reveal">${esc(initials(inv))}</div>
+      <div class="names reveal d2">${esc(inv.bride)} <span class="amp">e</span> ${esc(inv.groom)}</div>
+      <p class="invite-line reveal d3">Convidamos você para nosso casamento</p>
+      <p class="tap-hint cover-hint dark">Toque para abrir</p>
       <div class="shine"></div></section>`;
     case 'igreja': return `<section class="cover cover-igreja cover-photo-model" id="churchCover">
-      ${img('igreja')}${frame}${sparkles(10)}
+      ${img('igreja')}
+      <div class="split split-l" style="background-image:url(${COVER_IMAGES.igreja})"></div>
+      <div class="split split-r" style="background-image:url(${COVER_IMAGES.igreja})"></div>
+      <div class="door-glow" aria-hidden="true"></div>
       <p class="invite-line reveal">Um convite especial para</p>
       <div class="guest-name reveal d1">${esc(inv.guest || 'Você')}</div>
-      <div class="door-glow" aria-hidden="true"></div>
-      ${mini ? '<p class="tap-hint">Toque no sino para abrir</p>' :
-        `<button class="bell-btn" type="button" data-open aria-label="Tocar o sino para abrir">🔔</button>
-         <p class="tap-hint">Toque no sino para abrir · melhor com som</p>`}
+      <button class="bell-btn" type="button" ${hint} aria-label="Toque no sino para abrir">${bellSvg}</button>
+      <p class="tap-hint cover-hint dark">Toque no sino para abrir</p>
+      <p class="sound-hint">♪ melhor com som</p>
       <div class="shine"></div></section>`;
-    default: return `<section class="cover cover-foto cover-photo-model">
-      ${img('foto')}${frame}
+    default: return `<section class="cover cover-foto cover-photo-model" ${hint} role="button" aria-label="Toque para abrir">
+      ${img('foto')}
       <div class="mono gold-text reveal">${esc(initials(inv))}</div>
-      <p class="invite-line reveal d1">Convidamos você para nosso casamento</p>
-      <div class="names reveal d2">${namesHtml(inv)}</div>
-      ${divider}
-      <p class="date-line reveal d3">${esc(fmtDate(inv))}</p>
-      ${mini ? '' : '<button class="btn btn-gold open-btn" type="button" data-open>Abrir convite</button>'}
+      <div class="names reveal d1">${esc(inv.bride)}<br><span class="amp">e</span> ${esc(inv.groom)}</div>
+      <p class="date-line reveal d2">${esc(fmtDate(inv))}</p>
+      ${inv.date ? `<div class="cover-count reveal d3">${countdownHtml(inv)}</div>` : ''}
+      <p class="tap-hint cover-hint">Toque para abrir</p>
       <div class="shine"></div></section>`;
   }
 }
@@ -287,25 +288,31 @@ function qrHtml(inv) {
           <p class="muted">QR Code do local · ${esc(place(inv))}</p>`;
 }
 function detailsHtml(inv) {
+  const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place(inv));
   return `<section class="details">
-    <p class="invite-line">Com alegria, convidamos você</p>
-    <p class="script gold-text">${esc(couple(inv))}</p>
-    ${divider}
-    <p class="message">${esc(inv.message)}</p>
-    <div class="photo-strip" aria-hidden="true">
+    <div class="inner-hero reveal-scroll">
+      <div class="mono gold-text">${esc(initials(inv))}</div>
+      <p class="invite-line">Convidamos você para nosso casamento</p>
+      <p class="script gold-text">${esc(inv.bride)} <span class="amp">e</span> ${esc(inv.groom)}</p>
+      ${divider}
+      <p class="date-line">${esc(fmtDate(inv))}</p>
+    </div>
+    <div class="detail-card reveal-scroll"><h3>Faltam</h3>${countdownHtml(inv)}</div>
+    <p class="message reveal-scroll">${esc(inv.message)}</p>
+    <div class="photo-strip reveal-scroll" aria-hidden="true">
       <img src="${COVER_IMAGES.livro}" alt="" loading="lazy"><img src="${COVER_IMAGES.foto}" alt="" loading="lazy"><img src="${COVER_IMAGES.luxo}" alt="" loading="lazy">
     </div>
-    <div class="detail-card"><div class="detail-icon">📅</div><h3>Quando</h3>
-      <p>${esc(fmtDate(inv))}</p>${countdownHtml(inv)}</div>
-    <div class="detail-card"><div class="detail-icon">📍</div><h3>Onde</h3>
-      <p>${esc(place(inv))}</p>${qrHtml(inv)}</div>
-    <div class="detail-card"><div class="detail-icon">👗</div><h3>Dress code</h3><p>${esc(inv.dress)}</p></div>
-    <div class="detail-card"><div class="detail-icon">💌</div><h3>Manual do convidado</h3><p>${esc(inv.manual)}</p></div>
-    <div class="detail-card"><div class="detail-icon">✅</div><h3>Confirme sua presença</h3>
+    <div class="detail-card reveal-scroll"><div class="detail-icon">✦</div><h3>Cerimônia</h3>
+      <p>${esc(fmtDate(inv))}</p><p>${esc(place(inv))}</p>
+      <a class="btn btn-gold map-btn" href="${mapUrl}" target="_blank" rel="noopener">Como chegar</a>
+      ${qrHtml(inv)}</div>
+    <div class="detail-card reveal-scroll"><div class="detail-icon">✦</div><h3>Dress code</h3><p>${esc(inv.dress)}</p></div>
+    <div class="detail-card reveal-scroll"><div class="detail-icon">✦</div><h3>Manual do convidado</h3><p>${esc(inv.manual)}</p></div>
+    <div class="detail-card reveal-scroll"><div class="detail-icon">♥</div><h3>Confirme sua presença</h3>
       <form class="rsvp-form" data-rsvp="${inv.id}">
         <label>Seu nome <input name="name" required autocomplete="name" placeholder="Nome completo"></label>
         <label>Você vai?
-          <select name="going"><option value="sim">Sim, estarei lá! 🎉</option><option value="nao">Não poderei ir</option></select>
+          <select name="going"><option value="sim">Sim, estarei lá!</option><option value="nao">Não poderei ir</option></select>
         </label>
         <label>Acompanhantes <input name="plus" type="number" min="0" max="10" value="0"></label>
         <button class="btn btn-gold" type="submit">Confirmar presença</button>
@@ -313,6 +320,7 @@ function detailsHtml(inv) {
     </div>
     ${divider}
     <p class="script" style="font-size:2.1rem">${esc(couple(inv))}</p>
+    <p class="invite-line">Esperamos por você</p>
   </section>`;
 }
 function bookHtml(inv) {
@@ -322,10 +330,10 @@ function bookHtml(inv) {
      <div class="names" style="text-align:center;color:#4a3a18;margin:.8rem 0">${namesHtml(inv)}</div>
      <p style="text-align:center">${esc(fmtDate(inv))}<br>${esc(place(inv))}</p>
      <p class="dropcap" style="margin-top:1rem">${esc(inv.message)}</p>`,
-    `<h3>💌 Manual do convidado</h3><p class="dropcap">${esc(inv.manual)}</p>
-     <h3>📅 Quando</h3><p>${esc(fmtDate(inv))}</p>${countdownHtml(inv)}`,
-    `<h3>👗 Dress code</h3><p>${esc(inv.dress)}</p>
-     <h3>📍 Local</h3><p>${esc(place(inv))}</p>${qrHtml(inv)}`,
+    `<h3>Manual do convidado</h3><p class="dropcap">${esc(inv.manual)}</p>
+     <h3>Quando</h3><p>${esc(fmtDate(inv))}</p>${countdownHtml(inv)}`,
+    `<h3>Dress code</h3><p>${esc(inv.dress)}</p>
+     <h3>Local</h3><p>${esc(place(inv))}</p>${qrHtml(inv)}`,
   ];
   return `<div class="book-pages">
     ${pages.map((p, i) => `<section class="book-page${i === 0 ? ' active' : ''}">${p}</section>`).join('')}
@@ -395,7 +403,39 @@ function fxHtml(effect) {
   return `<div class="fx" aria-hidden="true">${spans}</div>`;
 }
 
-/* ===== Visualizador ===== */
+/* ===== Música ambiente (gerada no navegador, sem arquivo) ===== */
+let audioCtx = null, musicTimer = null, musicOn = false;
+function playMusic() {
+  if (musicOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 739.99, 880, 739.99];
+    let i = 0;
+    const pluck = () => {
+      if (!musicOn) return;
+      const t = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.value = notes[i++ % notes.length];
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(.12, t + .04);
+      gain.gain.exponentialRampToValueAtTime(.0001, t + 1.9);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 2);
+      musicTimer = setTimeout(pluck, 620);
+    };
+    musicOn = true; pluck();
+  } catch (e) { /* sem áudio */ }
+  updateMusicBtn();
+}
+function stopMusic() { musicOn = false; clearTimeout(musicTimer); updateMusicBtn(); }
+function updateMusicBtn() {
+  const b = $('musicBtn'); if (!b) return;
+  b.textContent = musicOn ? '♪' : '♪̸';
+  b.classList.toggle('playing', musicOn);
+  b.setAttribute('aria-label', musicOn ? 'Pausar música' : 'Tocar música');
+}
+
+/* ===== Visualizador em tela cheia, como nos reels ===== */
 let countdownTimer = null;
 function openViewer(inv, isPreview) {
   const model = modelById(inv.model);
@@ -406,19 +446,34 @@ function openViewer(inv, isPreview) {
     ${coverHtml(inv)}<div data-body hidden>${body}</div></div>`;
   $('viewer').hidden = false;
   document.body.style.overflow = 'hidden';
+  stage.classList.remove('opened-stage');
   stage.scrollTop = 0;
-  const openBtn = stage.querySelector('[data-open]');
-  if (openBtn) openBtn.addEventListener('click', () => {
+  let opened = false;
+  const open = () => {
+    if (opened) return; opened = true;
     const cover = stage.querySelector('.cover');
     if (cover) cover.classList.add('opening', 'opened');
-    const box = stage.querySelector('[data-body]');
-    const wait = inv.model === 'envelope' ? 1250 : inv.model === 'igreja' ? 950 : 350;
+    playMusic();
+    const wait = { envelope: 1500, igreja: 1600, livro: 1050, luxo: 950 }[inv.model] || 650;
     setTimeout(() => {
+      const box = stage.querySelector('[data-body]');
       box.hidden = false;
-      box.scrollIntoView({ behavior:'smooth' });
-      startCountdowns(stage); drawQrs(stage); bindRsvp(stage);
+      stage.classList.add('opened-stage');
+      if (cover) cover.classList.add('cover-gone');
+      stage.scrollTo({ top: 0, behavior: 'instant' });
+      startCountdowns(stage); drawQrs(stage); bindRsvp(stage); bindReveal(stage);
     }, wait);
-  });
+  };
+  stage.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', open));
+  /* livro: arrastar o canto também abre */
+  const curl = stage.querySelector('.page-curl-btn');
+  if (curl) {
+    let startX = null;
+    curl.addEventListener('pointerdown', e => { startX = e.clientX; });
+    curl.addEventListener('pointermove', e => {
+      if (startX !== null && startX - e.clientX > 42) { startX = null; open(); }
+    });
+  }
   let page = 0;
   const bookPages = stage.querySelectorAll('.book-page');
   stage.querySelectorAll('[data-page]').forEach(btn => btn.addEventListener('click', () => {
@@ -428,15 +483,23 @@ function openViewer(inv, isPreview) {
     if (label) label.textContent = `Página ${page + 1} de ${bookPages.length}`;
     startCountdowns(stage); drawQrs(stage);
   }));
-  startCountdowns(stage); drawQrs(stage); bindRsvp(stage);
-  if (isPreview) toast('Prévia do modelo — edite e salve no painel adm 💌');
+  startCountdowns(stage);
+  if (isPreview) toast('Prévia do modelo — edite e salve no painel adm');
+}
+function bindReveal(root) {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { root: $('inviteStage'), threshold: .12 });
+  root.querySelectorAll('.reveal-scroll').forEach(el => io.observe(el));
 }
 function closeViewer() {
+  stopMusic();
   $('viewer').hidden = true;
   document.body.style.overflow = '';
   clearInterval(countdownTimer);
 }
 $('viewerClose').addEventListener('click', closeViewer);
+$('musicBtn').addEventListener('click', () => musicOn ? stopMusic() : playMusic());
 $('viewer').addEventListener('click', e => { if (e.target === $('viewer')) closeViewer(); });
 
 function startCountdowns(root) {

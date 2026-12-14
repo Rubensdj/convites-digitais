@@ -14,8 +14,10 @@ Casal padrão: **Zaya Souza & Rubens** — data e local ficam como "a definir" a
 
 ## Recursos
 
-- Galeria com os 5 modelos e prévia completa em moldura de celular
-- Abertura e efeitos em cada modelo: pétalas caindo, brilhos dourados, corações subindo, estrelas e confete
+- Galeria com os 5 modelos e prévia completa em tela cheia, como nos reels de referência
+- Abertura fiel a cada modelo: toque no selo (envelope abre em duas metades), puxe o canto da página (livro), toque no laço (luxo), toque no sino (igreja abre as portas com luz) e foto tela cheia
+- Música ambiente gerada no navegador ao abrir, com botão para pausar
+- Efeitos: pétalas caindo, brilhos dourados, corações subindo, estrelas e confete
 - **Painel adm editável**: modelo, nomes, data, horário, local, cidade, mensagem, nome do convidado, efeito, dress code e manual do convidado
 - Adicionar, duplicar e excluir convites
 - Contagem regressiva ao vivo, QR Code do local e confirmação de presença (RSVP)
@@ -28,6 +30,7 @@ Casal padrão: **Zaya Souza & Rubens** — data e local ficam como "a definir" a
 | `index.html` | Estrutura da página, galeria, visualizador e painel adm |
 | `styles.css` | Visual premium (preto & ouro), cenas dos modelos e efeitos |
 | `app.js` | Modelos, estado, painel adm, RSVP, contagem e efeitos |
+| `assets.js` | Capas fotorrealistas dos 5 modelos embutidas (WebP em base64) |
 
 ## Como usar
 
