@@ -676,3 +676,168 @@ footer{text-align:center;padding:3rem 1rem 3.6rem;opacity:.85;border-top:1px sol
 .theme-garden .detail-card h3{color:var(--gold-2)}
 .theme-garden .entry-code{color:var(--gold-2)}
 .theme-garden .message{color:#f3e6c4}
+
+/* ===== Veludo Carmesim — Cortinas do Salão (novo) ===== */
+.cover-veludo{justify-content:flex-start;text-align:center;color:#fff6e3}
+.cover-veludo .cover-shade{background:linear-gradient(180deg,rgba(43,4,12,.66),rgba(43,4,12,.14) 30%,transparent 52%,rgba(43,4,12,.30) 78%,rgba(30,2,8,.82))}
+.cover-veludo .cover-img{opacity:0}
+.cover-veludo .invite-line{margin-top:15.5vh;color:#f6e3b8;text-shadow:0 2px 14px rgba(0,0,0,.95);letter-spacing:.3em}
+.cover-veludo .names{margin-top:.7rem;font-size:clamp(2.9rem,11.5vw,4.2rem);color:#fff6e3;text-shadow:0 8px 34px rgba(0,0,0,.95),0 0 42px rgba(233,207,143,.4)}
+.cover-veludo .names .amp{color:#e9cf8f}
+.cover-veludo .date-line{position:relative;z-index:3;margin-top:auto;margin-bottom:3.4rem;color:#fdf0d5;text-shadow:0 2px 14px rgba(0,0,0,.95);letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+.curtain-medallion{top:60%}
+.velvet-glow{position:absolute;left:50%;top:52%;width:80%;height:66%;z-index:3;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.65);
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,236,180,.98),rgba(255,196,92,.6) 42%,rgba(190,40,70,.20) 68%,transparent 80%);
+  filter:blur(10px);transition:opacity 1.25s ease,transform 1.6s ease}
+.cover-veludo .split{transition:transform 1.65s cubic-bezier(.65,0,.25,1)}
+.cover-veludo.opening .split-l{transform:translateX(-103%)}
+.cover-veludo.opening .split-r{transform:translateX(103%)}
+.cover-veludo.opening .velvet-glow{opacity:1;transform:translate(-50%,-50%) scale(1.3)}
+.cover-veludo.opening .curtain-medallion{opacity:0;transform:translate(-50%,-50%) scale(1.75) rotate(14deg)}
+.cover-veludo.opening .names,.cover-veludo.opening .invite-line,.cover-veludo.opening .date-line{opacity:0;transition:opacity .8s ease}
+.cover-veludo .cover-hint{bottom:2rem}
+.velvet-sound{color:#f6e3b8;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.thumb .cover-veludo .names{font-size:1.55rem;margin-top:.2rem}
+.thumb .cover-veludo .invite-line{margin-top:4.2rem;font-size:.5rem}
+.thumb .curtain-medallion{width:52px;height:52px;font-size:.95rem;top:62%}
+.thumb .cover-veludo .date-line{display:none}
+/* interior bordô do veludo */
+.theme-velvet .details{color:#fbeedd;background:
+  radial-gradient(120% 60% at 50% 0%,rgba(233,207,143,.24),transparent 55%),
+  linear-gradient(180deg,#4a0a18,#33060f 45%,#20030a)}
+.theme-velvet .detail-card{background:linear-gradient(165deg,rgba(255,240,214,.10),rgba(255,240,214,.04));
+  border:1px solid rgba(233,207,143,.4);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.theme-velvet .detail-card h3{color:var(--gold-2)}
+.theme-velvet .entry-code{color:var(--gold-2)}
+.theme-velvet .message{color:#f6e3b8}
+
+/* ===== Estojo Esmeralda — Anel de Luz (novo) ===== */
+.cover-estojo{justify-content:flex-start;text-align:center;color:#fff8e7}
+.cover-estojo .cover-shade{background:linear-gradient(180deg,rgba(2,24,16,.72),rgba(2,24,16,.10) 34%,transparent 55%,rgba(2,18,12,.22) 80%,rgba(1,14,9,.78))}
+.cover-estojo .cover-img img{transform-origin:50% 72%}
+.cover-estojo .invite-line{margin-top:4.5vh;color:#f3e6c4;text-shadow:0 2px 14px rgba(0,0,0,.95);letter-spacing:.3em}
+.cover-estojo .names{margin-top:.7rem;font-size:clamp(2.9rem,11.5vw,4.2rem);color:#fff8e7;text-shadow:0 8px 34px rgba(0,0,0,.95),0 0 42px rgba(233,207,143,.38)}
+.cover-estojo .names .amp{color:#e9cf8f}
+.cover-estojo .date-line{position:relative;z-index:3;margin-top:auto;margin-bottom:3.4rem;color:#fdf6e3;text-shadow:0 2px 14px rgba(0,0,0,.95);letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+.clasp-medallion{top:73.5%;width:84px;height:84px;font-size:1.25rem}
+.emerald-glow{position:absolute;left:50%;top:70%;width:86%;height:58%;z-index:3;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.55);
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,244,196,.98),rgba(255,205,105,.62) 40%,rgba(20,140,95,.28) 66%,transparent 80%);
+  filter:blur(10px);transition:opacity 1.2s ease,transform 1.7s ease}
+.ring-reveal{position:absolute;left:50%;top:63%;z-index:5;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;
+  border:7px solid transparent;background:linear-gradient(145deg,#fff3c4,#c9962e 45%,#ffe9a8 70%,#9a6b14) border-box;
+  -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transform:translateY(34px) scale(.45) rotate(-18deg);filter:drop-shadow(0 0 22px rgba(255,220,130,.95));
+  transition:opacity .9s ease .35s,transform 1.45s cubic-bezier(.2,.8,.25,1) .35s;pointer-events:none}
+.ring-diamond{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-size:2rem;color:#fff;
+  text-shadow:0 0 18px #fff,0 0 34px rgba(180,240,255,.95)}
+.cover-estojo.opening .cover-img img{animation:none;transform:scale(1.42);filter:brightness(1.28) saturate(1.12);transition:transform 1.8s cubic-bezier(.6,0,.25,1),filter 1.8s ease}
+.cover-estojo.opening .emerald-glow{opacity:1;transform:translate(-50%,-50%) scale(1.35)}
+.cover-estojo.opening .ring-reveal{opacity:1;transform:translateY(-12px) scale(1) rotate(0deg)}
+.cover-estojo.opening .clasp-medallion{opacity:0;transform:translate(-50%,-50%) scale(1.8) rotate(16deg)}
+.cover-estojo.opening .names,.cover-estojo.opening .invite-line,.cover-estojo.opening .date-line{opacity:0;transition:opacity .8s ease}
+.cover-estojo .cover-hint{bottom:2rem}
+.emerald-sound{color:#f3e6c4;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.thumb .cover-estojo .names{font-size:1.55rem;margin-top:.2rem}
+.thumb .cover-estojo .invite-line{margin-top:0;font-size:.5rem}
+.thumb .clasp-medallion{width:46px;height:46px;font-size:.85rem;top:73%}
+.thumb .cover-estojo .date-line{display:none}
+.thumb .ring-reveal{display:none}
+/* interior esmeralda profundo do estojo */
+.theme-emerald .details{color:#f4f1df;background:
+  radial-gradient(120% 60% at 50% 0%,rgba(233,207,143,.26),transparent 55%),
+  radial-gradient(90% 50% at 50% 100%,rgba(16,110,76,.35),transparent 60%),
+  linear-gradient(180deg,#06231a,#04170f 45%,#020d08)}
+.theme-emerald .detail-card{background:linear-gradient(165deg,rgba(255,248,231,.11),rgba(255,248,231,.04));
+  border:1px solid rgba(233,207,143,.42);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.theme-emerald .detail-card h3{color:var(--gold-2)}
+.theme-emerald .entry-code{color:var(--gold-2)}
+.theme-emerald .message{color:#f3e6c4}
+
+/* ===== Polaroid Dourada — Foto que se Revela (novo) ===== */
+.cover-polaroid{justify-content:flex-start;text-align:center;color:#fff8e7}
+.cover-polaroid .cover-shade{background:linear-gradient(180deg,rgba(10,6,2,.72),rgba(10,6,2,.10) 34%,transparent 55%,rgba(10,6,2,.20) 80%,rgba(8,4,1,.78))}
+.cover-polaroid .cover-img img{transform-origin:50% 68%}
+.cover-polaroid .invite-line{margin-top:4.5vh;color:#f3e6c4;text-shadow:0 2px 14px rgba(0,0,0,.95);letter-spacing:.3em}
+.cover-polaroid .names{margin-top:.7rem;font-size:clamp(2.9rem,11.5vw,4.2rem);color:#fff8e7;text-shadow:0 8px 34px rgba(0,0,0,.95),0 0 42px rgba(233,207,143,.38)}
+.cover-polaroid .names .amp{color:#e9cf8f}
+.cover-polaroid .date-line{position:relative;z-index:3;margin-top:auto;margin-bottom:3.4rem;color:#fdf6e3;text-shadow:0 2px 14px rgba(0,0,0,.95);letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+.shutter-medallion{top:58%;width:84px;height:84px;font-size:1.25rem}
+.flash-burst{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 58%,#fff 0%,rgba(255,244,200,.92) 34%,rgba(255,220,140,.35) 62%,transparent 82%)}
+.instant-print{position:absolute;left:50%;top:74%;z-index:5;width:150px;height:184px;margin:-92px 0 0 -75px;background:linear-gradient(180deg,#fffdf6,#f6ecd8);border-radius:6px;box-shadow:0 24px 54px rgba(0,0,0,.55),0 0 34px rgba(233,207,143,.35);opacity:0;transform:translateY(90px) rotate(-5deg) scale(.72);transition:opacity .7s ease .25s,transform 1.55s cubic-bezier(.2,.8,.25,1) .25s;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem}
+.instant-print::before{content:"";position:absolute;inset:12px 12px 42px;background:linear-gradient(155deg,#2a1c0d,#6d4c1c 48%,#1c1206);border-radius:3px;opacity:.92}
+.instant-initials{position:relative;z-index:1;font-size:2rem;letter-spacing:.14em;color:#f3e6c4;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.instant-heart{position:relative;z-index:1;color:#e9cf8f;font-size:1.25rem;text-shadow:0 0 14px rgba(255,220,130,.95)}
+.cover-polaroid.opening .flash-burst{animation:flashPop 1.15s ease forwards}
+@keyframes flashPop{0%{opacity:0}16%{opacity:1}100%{opacity:0}}
+.cover-polaroid.opening .cover-img img{animation:none;transform:scale(1.14);filter:brightness(1.16) saturate(1.1);transition:transform 1.9s cubic-bezier(.6,0,.25,1),filter 1.9s ease}
+.cover-polaroid.opening .instant-print{opacity:1;transform:translateY(-16px) rotate(-3deg) scale(1)}
+.cover-polaroid.opening .shutter-medallion{opacity:0;transform:translate(-50%,-50%) scale(1.8) rotate(16deg)}
+.cover-polaroid.opening .names,.cover-polaroid.opening .invite-line,.cover-polaroid.opening .date-line{opacity:0;transition:opacity .8s ease}
+.cover-polaroid .cover-hint{bottom:2rem}
+.polaroid-sound{color:#f3e6c4;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.thumb .cover-polaroid .names{font-size:1.55rem;margin-top:.2rem}
+.thumb .cover-polaroid .invite-line{margin-top:0;font-size:.5rem}
+.thumb .shutter-medallion{width:46px;height:46px;font-size:.85rem;top:58%}
+.thumb .cover-polaroid .date-line{display:none}
+.thumb .instant-print{display:none}
+/* interior creme/dourado/mármore da polaroid */
+.theme-polaroid .details{color:#f7efdc;background:
+  radial-gradient(120% 60% at 50% 0%,rgba(233,207,143,.28),transparent 55%),
+  radial-gradient(90% 50% at 50% 100%,rgba(160,110,50,.32),transparent 60%),
+  linear-gradient(180deg,#241708,#170e04 45%,#0d0702)}
+.theme-polaroid .detail-card{background:linear-gradient(165deg,rgba(255,248,231,.11),rgba(255,248,231,.04));
+  border:1px solid rgba(233,207,143,.42);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.theme-polaroid .detail-card h3{color:var(--gold-2)}
+.theme-polaroid .entry-code{color:var(--gold-2)}
+.theme-polaroid .message{color:#f3e6c4}
+
+/* ===== Caixa de Música — Valsa dos Noivos (novo) ===== */
+.cover-musica{justify-content:flex-start;text-align:center;color:#fff8e7}
+.cover-musica .cover-shade{background:linear-gradient(180deg,rgba(8,4,1,.78),rgba(8,4,1,.12) 36%,transparent 56%,rgba(8,4,1,.22) 80%,rgba(6,3,0,.82))}
+.cover-musica .cover-img img{transform-origin:50% 66%}
+.cover-musica .invite-line{margin-top:4.5vh;color:#f3e6c4;text-shadow:0 2px 14px rgba(0,0,0,.95);letter-spacing:.3em}
+.cover-musica .names{margin-top:.7rem;font-size:clamp(2.9rem,11.5vw,4.2rem);color:#fff8e7;text-shadow:0 8px 34px rgba(0,0,0,.95),0 0 42px rgba(233,207,143,.4)}
+.cover-musica .names .amp{color:#e9cf8f}
+.cover-musica .date-line{position:relative;z-index:3;margin-top:auto;margin-bottom:3.4rem;color:#fdf6e3;text-shadow:0 2px 14px rgba(0,0,0,.95);letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+.crank-medallion{top:70%;width:84px;height:84px;font-size:1.25rem;animation:crankPulse 2.2s ease-in-out infinite}
+@keyframes crankPulse{0%,100%{box-shadow:0 18px 46px rgba(0,0,0,.6),inset 0 3px 12px rgba(255,255,255,.75),inset 0 -12px 24px rgba(90,60,10,.55),0 0 0 9px rgba(201,162,75,.22)}50%{box-shadow:0 18px 46px rgba(0,0,0,.6),inset 0 3px 12px rgba(255,255,255,.75),inset 0 -12px 24px rgba(90,60,10,.55),0 0 0 20px rgba(233,207,143,.34),0 0 54px rgba(233,207,143,.55)}}
+.music-glow{position:absolute;left:50%;top:62%;z-index:4;width:130%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.4);border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,240,190,.95) 0%,rgba(233,207,143,.5) 34%,rgba(201,162,75,.16) 58%,transparent 74%);transition:opacity .9s ease .35s,transform 1.9s cubic-bezier(.2,.8,.25,1) .35s}
+.music-notes{position:absolute;inset:0;z-index:5;pointer-events:none}
+.music-notes span{position:absolute;bottom:34%;color:#f3d98b;text-shadow:0 0 18px rgba(255,220,130,.95),0 2px 10px rgba(0,0,0,.7);opacity:0;font-size:1.7rem}
+.music-notes span:nth-child(1){left:34%}.music-notes span:nth-child(2){left:46%;font-size:2.2rem}
+.music-notes span:nth-child(3){left:57%}.music-notes span:nth-child(4){left:66%;font-size:1.4rem}
+.music-notes span:nth-child(5){left:41%;font-size:1.3rem}
+.waltz-couple{position:absolute;left:50%;top:56%;z-index:5;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;pointer-events:none;opacity:0;transform:translateY(46px) scale(.55);transition:opacity .8s ease .55s,transform 1.7s cubic-bezier(.2,.8,.25,1) .55s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;background:radial-gradient(circle,rgba(255,243,196,.92),rgba(233,207,143,.55) 52%,rgba(201,162,75,.12) 74%,transparent 82%);box-shadow:0 0 70px rgba(233,207,143,.65)}
+.waltz-silhouette{font-size:2.6rem;line-height:1;color:#8a6d2f;text-shadow:0 0 22px rgba(255,240,190,.95)}
+.waltz-initials{font-size:1.5rem;letter-spacing:.14em;color:#5a430f}
+.cover-musica.opening .crank-medallion{animation:crankWind 1.15s cubic-bezier(.4,0,.3,1) forwards}
+@keyframes crankWind{0%{transform:translate(-50%,-50%) rotate(0) scale(1);opacity:1}55%{transform:translate(-50%,-50%) rotate(540deg) scale(1.12);opacity:1}100%{transform:translate(-50%,-50%) rotate(720deg) scale(1.9);opacity:0}}
+.cover-musica.opening .music-glow{opacity:1;transform:translate(-50%,-50%) scale(1.25)}
+.cover-musica.opening .waltz-couple{opacity:1;transform:translateY(-30px) scale(1)}
+.cover-musica.opening .waltz-silhouette{animation:waltzSpin 1.9s ease-in-out .55s}
+@keyframes waltzSpin{0%{transform:rotate(-9deg)}50%{transform:rotate(9deg) scale(1.12)}100%{transform:rotate(-9deg)}}
+.cover-musica.opening .music-notes span{animation:noteRise 1.9s ease-out forwards}
+.cover-musica.opening .music-notes span:nth-child(2){animation-delay:.18s}
+.cover-musica.opening .music-notes span:nth-child(3){animation-delay:.36s}
+.cover-musica.opening .music-notes span:nth-child(4){animation-delay:.52s}
+.cover-musica.opening .music-notes span:nth-child(5){animation-delay:.68s}
+@keyframes noteRise{0%{opacity:0;transform:translateY(30px) rotate(-8deg)}22%{opacity:1}100%{opacity:0;transform:translateY(-46vh) translateX(26px) rotate(14deg)}}
+.cover-musica.opening .cover-img img{animation:none;transform:scale(1.16);filter:brightness(1.18) saturate(1.12);transition:transform 2.1s cubic-bezier(.6,0,.25,1),filter 2.1s ease}
+.cover-musica.opening .names,.cover-musica.opening .invite-line,.cover-musica.opening .date-line{opacity:0;transition:opacity .8s ease}
+.cover-musica .cover-hint{bottom:2rem}
+.musica-sound{color:#f3e6c4;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.thumb .cover-musica .names{font-size:1.55rem;margin-top:.2rem}
+.thumb .cover-musica .invite-line{margin-top:0;font-size:.5rem}
+.thumb .crank-medallion{width:46px;height:46px;font-size:.85rem;top:70%;animation:none}
+.thumb .cover-musica .date-line{display:none}
+.thumb .waltz-couple,.thumb .music-notes,.thumb .music-glow{display:none}
+/* interior madeira escura/ouro/creme da caixa de música */
+.theme-musica .details{color:#f7efdc;background:
+  radial-gradient(120% 60% at 50% 0%,rgba(233,207,143,.3),transparent 55%),
+  radial-gradient(90% 50% at 50% 100%,rgba(122,72,32,.4),transparent 62%),
+  linear-gradient(180deg,#2a1708,#1a0e04 45%,#0d0602)}
+.theme-musica .detail-card{background:linear-gradient(165deg,rgba(255,248,231,.12),rgba(255,248,231,.04));
+  border:1px solid rgba(233,207,143,.45);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.theme-musica .detail-card h3{color:var(--gold-2)}
+.theme-musica .entry-code{color:var(--gold-2)}
+.theme-musica .message{color:#f3e6c4}

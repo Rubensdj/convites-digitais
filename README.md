@@ -12,11 +12,15 @@ Casal padrão: **Zaya Souza & Rubens** — data e local ficam como "a definir" a
 4. **Igreja em Relevo** — fachada de igreja branca esculpida com flores, nome de cada convidado no topo, sino que abre as portas, contagem regressiva, dress code, confirmação de presença e QR Code do local.
 5. **Elegante Tela Cheia** — foto ocupando a tela, nomes em caligrafia, data e contagem regressiva, sem exagero.
 6. **Jardim Encantado — Portões Dourados** — portões dourados de ferro forjado entre rosas e lanternas num jardim esmeralda; toque no medalhão com as iniciais e os portões se abrem com luz dourada e borboletas.
+7. **Veludo Carmesim — Cortinas do Salão** — cortinas de veludo bordô com moldura barroca dourada, lustre de cristal e pétalas de rosa; toque no medalhão com as iniciais e as cortinas se abrem com luz dourada, como a estreia de um espetáculo.
+8. **Estojo Esmeralda — Anel de Luz** — estojo de veludo esmeralda com fecho dourado, rosas brancas e luz de vela sobre mármore negro; toque no fecho com as iniciais, o anel de luz aparece e a câmera entra no estojo.
+9. **Polaroid Dourada — Foto que se Revela** — câmera instantânea vintage creme e dourada sobre mármore negro, rosas, alianças e pérolas à luz de vela; toque no obturador com as iniciais, o flash dispara e a foto sai da câmera se revelando.
+10. **Caixa de Música — Valsa dos Noivos** — caixa de música antiga de madeira escura com filigranas douradas e manivela de latão, rosas, alianças e pérolas à luz de vela; toque na manivela com as iniciais para dar corda, a tampa se levanta com luz dourada, notas sobem e os noivos giram dançando valsa.
 
 ## Recursos
 
-- Galeria com os 6 modelos e prévia completa em tela cheia, como nos reels de referência
-- Abertura fiel a cada modelo: toque no selo (envelope abre em duas metades), puxe o canto da página (livro), toque no laço (luxo), toque no sino (igreja abre as portas com luz), foto tela cheia e toque no medalhão (portões dourados do jardim se abrem)
+- Galeria com os 10 modelos e prévia completa em tela cheia, como nos reels de referência
+- Abertura fiel a cada modelo: toque no selo (envelope abre em duas metades), puxe o canto da página (livro), toque no laço (luxo), toque no sino (igreja abre as portas com luz), foto tela cheia, toque no medalhão (portões dourados do jardim se abrem) toque nas cortinas de veludo carmesim (abrem como um espetáculo) e toque no fecho do estojo esmeralda (anel de luz e câmera entrando no estojo) toque no obturador da câmera instantânea (flash e foto que se revela) e toque na manivela da caixa de música (dá corda, a tampa se levanta e os noivos giram dançando valsa)
 - Música ambiente gerada no navegador ao abrir, com botão para pausar
 - Efeitos: pétalas, brilhos dourados, corações, estrelas, confete, borboletas, neve dourada, fogos de artifício, bolhas, luzes bokeh e raios de luz — com segundo efeito combinável e intensidade (leve, normal, intenso)
 - **Painel adm editável**: modelo, nomes, data, horário, local, cidade, mensagem, nome do convidado, efeitos e intensidade, dress code e manual do convidado
@@ -35,7 +39,7 @@ Casal padrão: **Zaya Souza & Rubens** — data e local ficam como "a definir" a
 | `index.html` | Estrutura da página, galeria, visualizador e painel adm |
 | `styles.css` | Visual premium (preto & ouro), cenas dos modelos e efeitos |
 | `app.js` | Modelos, estado, painel adm, RSVP, contagem e efeitos |
-| `assets.js` | Capas fotorrealistas dos 6 modelos embutidas (WebP em base64) |
+| `assets.js` | Capas fotorrealistas dos 10 modelos embutidas (WebP em base64) |
 
 ## Como usar
 

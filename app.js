@@ -2,6 +2,18 @@
 
 /* ===== Modelos ===== */
 const MODELS = [
+  { id:'musica', name:'Caixa de Música — Valsa dos Noivos', badge:'Novo · Premium',
+    desc:'Caixa de música antiga de madeira escura com filigranas douradas e manivela de latão, rosas, alianças e pérolas à luz de vela. Toque na manivela para dar corda: a tampa se levanta, notas douradas sobem e os noivos giram dançando valsa.',
+    effect:'brilhos', theme:'theme-musica' },
+  { id:'polaroid', name:'Polaroid Dourada — Foto que se Revela', badge:'Premium',
+    desc:'Câmera instantânea vintage creme e dourada sobre mármore negro, rosas, alianças e pérolas à luz de vela. Toque no obturador: o flash dispara, a foto sai da câmera e se revela com as iniciais do casal.',
+    effect:'brilhos', theme:'theme-polaroid' },
+  { id:'estojo', name:'Estojo Esmeralda — Anel de Luz', badge:'Premium',
+    desc:'Estojo de veludo esmeralda com fecho dourado, rosas brancas e luz de vela sobre mármore negro. Toque no fecho com as iniciais: o anel de luz aparece e a câmera entra no estojo.',
+    effect:'brilhos', theme:'theme-emerald' },
+  { id:'veludo', name:'Veludo Carmesim — Cortinas do Salão', badge:'Premium',
+    desc:'Cortinas de veludo bordô com moldura barroca dourada, lustre de cristal e pétalas de rosa. Toque no medalhão e as cortinas se abrem com luz dourada, como a estreia de um espetáculo.',
+    effect:'brilhos', theme:'theme-velvet' },
   { id:'envelope', name:'Envelope Azul Royal', badge:'Premium',
     desc:'Envelope azul em tela cheia, damasco em relevo, ramos florais e selo de cera que abre ao toque.',
     effect:'confete', theme:'theme-blue' },
@@ -17,7 +29,7 @@ const MODELS = [
   { id:'foto', name:'Elegante Tela Cheia', badge:'Premium',
     desc:'Foto cinematográfica ocupando a tela, brasão com alianças, nomes em caligrafia e contagem regressiva.',
     effect:'coracoes', theme:'theme-dark' },
-  { id:'jardim', name:'Jardim Encantado — Portões Dourados', badge:'Novo · Premium',
+  { id:'jardim', name:'Jardim Encantado — Portões Dourados', badge:'Premium',
     desc:'Portões dourados de ferro forjado entre rosas e lanternas, num jardim esmeralda ao entardecer. Toque no medalhão e os portões se abrem com luz dourada e borboletas.',
     effect:'borboletas', theme:'theme-garden' },
 ];
@@ -289,6 +301,52 @@ function coverHtml(inv, mini) {
       <p class="tap-hint cover-hint dark">Toque no sino para abrir</p>
       <p class="sound-hint">♪ melhor com som</p>
       <div class="shine"></div></section>`;
+    case 'musica': return `<section class="cover cover-musica cover-photo-model" ${hint} role="button" aria-label="Toque na manivela da caixa de música para dar corda e abrir">
+      ${img('musica')}
+      <div class="music-glow" aria-hidden="true"></div>
+      <div class="music-notes" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span><span>♬</span><span>♪</span></div>
+      <div class="waltz-couple" aria-hidden="true"><span class="waltz-silhouette">♡</span><span class="waltz-initials">${esc(initials(inv))}</span></div>
+      <p class="invite-line reveal">Convidamos você para nosso casamento</p>
+      <div class="names reveal d1">${esc(inv.bride)} <span class="amp">e</span> ${esc(inv.groom)}</div>
+      <button class="gate-medallion crank-medallion" type="button" tabindex="-1" aria-hidden="true">${esc(initials(inv))}</button>
+      <p class="date-line reveal d2">${esc(fmtDate(inv))}</p>
+      <p class="tap-hint cover-hint">✦ Toque na manivela para dar corda ✦</p>
+      <p class="sound-hint musica-sound">♪ melhor com som</p>
+      <div class="shine"></div></section>`;
+    case 'polaroid': return `<section class="cover cover-polaroid cover-photo-model" ${hint} role="button" aria-label="Toque no obturador para revelar a foto e abrir">
+      ${img('polaroid')}
+      <div class="flash-burst" aria-hidden="true"></div>
+      <div class="instant-print" aria-hidden="true"><span class="instant-initials">${esc(initials(inv))}</span><span class="instant-heart">♥</span></div>
+      <p class="invite-line reveal">Convidamos você para nosso casamento</p>
+      <div class="names reveal d1">${esc(inv.bride)} <span class="amp">e</span> ${esc(inv.groom)}</div>
+      <button class="gate-medallion shutter-medallion" type="button" tabindex="-1" aria-hidden="true">${esc(initials(inv))}</button>
+      <p class="date-line reveal d2">${esc(fmtDate(inv))}</p>
+      <p class="tap-hint cover-hint">✦ Toque no obturador para revelar ✦</p>
+      <p class="sound-hint polaroid-sound">♪ melhor com som</p>
+      <div class="shine"></div></section>`;
+    case 'estojo': return `<section class="cover cover-estojo cover-photo-model" ${hint} role="button" aria-label="Toque no fecho do estojo para abrir">
+      ${img('estojo')}
+      <div class="emerald-glow" aria-hidden="true"></div>
+      <div class="ring-reveal" aria-hidden="true"><span class="ring-diamond">◆</span></div>
+      <p class="invite-line reveal">Convidamos você para nosso casamento</p>
+      <div class="names reveal d1">${esc(inv.bride)} <span class="amp">e</span> ${esc(inv.groom)}</div>
+      <button class="gate-medallion clasp-medallion" type="button" tabindex="-1" aria-hidden="true">${esc(initials(inv))}</button>
+      <p class="date-line reveal d2">${esc(fmtDate(inv))}</p>
+      <p class="tap-hint cover-hint">✦ Toque no fecho do estojo para abrir ✦</p>
+      <p class="sound-hint emerald-sound">♪ melhor com som</p>
+      <div class="shine"></div></section>`;
+    case 'veludo': return `<section class="cover cover-veludo cover-photo-model" ${hint} role="button" aria-label="Toque nas cortinas de veludo para abrir">
+      ${img('veludo')}
+      <div class="split split-l" style="background-image:url(${COVER_IMAGES.veludo})"></div>
+      <div class="split split-r" style="background-image:url(${COVER_IMAGES.veludo})"></div>
+      <div class="velvet-glow" aria-hidden="true"></div>
+      <p class="invite-line reveal">Convidamos você para nosso casamento</p>
+      <div class="names reveal d1">${esc(inv.bride)} <span class="amp">e</span> ${esc(inv.groom)}</div>
+      <button class="gate-medallion curtain-medallion" type="button" tabindex="-1" aria-hidden="true">${esc(initials(inv))}</button>
+      <p class="date-line reveal d2">${esc(fmtDate(inv))}</p>
+      <p class="tap-hint cover-hint">✦ Toque nas cortinas para abrir ✦</p>
+      <p class="sound-hint velvet-sound">♪ melhor com som</p>
+      <div class="shine"></div></section>`;
     case 'jardim': return `<section class="cover cover-jardim cover-photo-model" ${hint} role="button" aria-label="Toque nos portões dourados para abrir">
       ${img('jardim')}
       <div class="split split-l" style="background-image:url(${COVER_IMAGES.jardim})"></div>
@@ -335,7 +393,7 @@ function detailsHtml(inv) {
     <div class="detail-card reveal-scroll"><h3>Faltam</h3>${countdownHtml(inv)}</div>
     <p class="message reveal-scroll">${esc(inv.message)}</p>
     <div class="photo-strip reveal-scroll" aria-hidden="true">
-      <img src="${COVER_IMAGES.jardim}" alt="" loading="lazy"><img src="${COVER_IMAGES.livro}" alt="" loading="lazy"><img src="${COVER_IMAGES.foto}" alt="" loading="lazy"><img src="${COVER_IMAGES.luxo}" alt="" loading="lazy">
+      <img src="${COVER_IMAGES.musica}" alt="" loading="lazy"><img src="${COVER_IMAGES.polaroid}" alt="" loading="lazy"><img src="${COVER_IMAGES.estojo}" alt="" loading="lazy"><img src="${COVER_IMAGES.veludo}" alt="" loading="lazy"><img src="${COVER_IMAGES.jardim}" alt="" loading="lazy"><img src="${COVER_IMAGES.livro}" alt="" loading="lazy"><img src="${COVER_IMAGES.foto}" alt="" loading="lazy">
     </div>
     <div class="detail-card reveal-scroll"><div class="detail-icon">✦</div><h3>Cerimônia</h3>
       <p>${esc(fmtDate(inv))}</p><p>${esc(place(inv))}</p>
@@ -512,7 +570,7 @@ function openViewer(inv, isPreview) {
     const cover = stage.querySelector('.cover');
     if (cover) cover.classList.add('opening', 'opened');
     playMusic();
-    const wait = { envelope: 1500, igreja: 1600, livro: 1050, luxo: 950, jardim: 1650 }[inv.model] || 650;
+    const wait = { envelope: 1500, igreja: 1600, livro: 1050, luxo: 950, jardim: 1650, veludo: 1750, estojo: 1850, polaroid: 1950, musica: 2150 }[inv.model] || 650;
     setTimeout(() => {
       const box = stage.querySelector('[data-body]');
       box.hidden = false;
